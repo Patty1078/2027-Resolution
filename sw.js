@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION when you upload a new index.html.
-const VERSION = 'r2027-v5';
+const VERSION = 'r2027-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './apple-touch-icon-precomposed.png'];
 
 self.addEventListener('install', e => {
