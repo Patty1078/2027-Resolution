@@ -1,16 +1,12 @@
-2027 Resolutions app - version 3 (yellow theme, new icon, streaks, rewards and badges)
-=====================================================================================
+2027 Resolutions app - version 5
+(rewards per goal, plus one-time goals, break-a-habit goals and the Journal)
+==========================================================================
 
-UPDATING YOUR EXISTING NETLIFY SITE (keeps your data)
-1. Rename "sw.js.txt" to "sw.js" (turn on File name extensions in File Explorer first).
-2. In Netlify, open your site > Deploys, and drag this whole folder onto the
-   "drag and drop your site output folder here" box. Same link as before.
-3. On your iPhone, close the app fully (swipe it away) and open it again.
-   Open and close it once more if you still see the old version.
-
-GETTING THE NEW YELLOW ICON
-The iPhone saves the icon when you add the app, so you need to re-add it:
-1. In the app: Goals tab > Save a backup (save it to Files / iCloud Drive).
-2. Delete the old home-screen icon.
-3. In Safari open your link > tap ... > Share > Add to Home Screen > Add.
-4. Open the new icon > Goals tab > Restore from backup.
+UPDATING YOUR GITHUB SITE (keeps your data on the phone)
+1. Unzip, then rename "sw.js.txt" to "sw.js" (turn on File name extensions in File Explorer first).
+2. Go to https://github.com/YOUR-USERNAME/my2027/upload/main
+   (or open your repository > Add file > Upload files).
+3. Select all the files INSIDE this folder and drag them in. You can leave out this READ-ME.
+4. Click "Commit changes". GitHub replaces the old files. Wait 1-2 minutes.
+5. On your iPhone, close the app fully (swipe it away) and open it again.
+   If you still see the old version, close and reopen it once more.
