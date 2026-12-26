@@ -5,9 +5,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="THE LIFE APP">
+<meta name="apple-mobile-web-app-title" content="#AluPatty LIFE APP">
 <meta name="theme-color" content="#ffd23f">
-<title>THE LIFE APP</title>
+<title>#AluPatty LIFE APP</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -32,7 +32,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 <style>
 .top{background:var(--field);color:var(--onfield)}
 .top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:20px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.brand{grid-column:1/-1}.brand h1{font-size:clamp(44px,13.5vw,88px);font-weight:900;line-height:.86;letter-spacing:-.04em;margin:0}.brand h1 span{display:block;font-size:.42em;letter-spacing:.02em;line-height:1;margin-bottom:2px}.brand p{font-size:17px;margin-top:8px}
+.brand{grid-column:1/-1}.brand h1{font-size:clamp(44px,13.5vw,88px);font-weight:900;line-height:.86;letter-spacing:-.04em;margin:0}.brand h1 span{display:block;font-size:.42em;letter-spacing:0;line-height:1;margin-bottom:2px}.brand p{font-size:17px;margin-top:8px}
 
 .top p{margin:6px 0 0;opacity:.92}
 .score{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -41,7 +41,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .score svg{width:15px;height:15px}
 </style>
 <header class="top"><div class="wrap">
-<div class="brand"><h1><span>THE</span> LIFE APP</h1><p id="sub">&nbsp;</p></div>
+<div class="brand"><h1><span>#AluPatty</span> LIFE APP</h1><p id="sub">&nbsp;</p></div>
 <div class="score" id="score"></div>
 </div></header>
 
@@ -1086,12 +1086,12 @@ function buildIcs(gid,r){
   const days=(r.days||[]).slice().sort();let d=new Date(rg.from);
   for(let i=0;i<8&&!days.includes((d.getDay()+6)%7);i++)d=addDays(d,1);
   const[h,m]=r.time.split(':').map(Number),endT=`${pad((h+(m+10>=60?1:0))%24)}:${pad((m+10)%60)}`;
-  const title=g?g.name:'Check in on The Life App';
+  const title=g?g.name:'Check in on #AluPatty LIFE APP';
   const desc=g?`Time for: ${g.name}. Open your 2027 app to log it.`:'Open your 2027 app and check in on your goals.';
   const url=location.href.split('?')[0].split('#')[0];
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const rule=days.length===7?'FREQ=DAILY':`FREQ=WEEKLY;BYDAY=${days.map(i=>DAYCODE[i]).join(',')}`;
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Life App//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AluPatty LIFE APP//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
     `UID:${(g?g.id:'app')}-${Date.now()}@2027-resolutions`,`DTSTAMP:${stamp}`,`DTSTART:${icsDT(d,r.time)}`,`DTEND:${icsDT(endT<r.time?addDays(d,1):d,endT)}`,
     `RRULE:${rule};UNTIL=${icsDT(rg.to,'23:59')}`,`SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc(desc)}`,`URL:${url}`,'TRANSP:TRANSPARENT',
     'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
@@ -2588,7 +2588,7 @@ async function exportBackup(){
   let done=false;
   try{
     const file=new File([data],name,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'The Life App backup'});done=true}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'#AluPatty LIFE APP backup'});done=true}
   }catch(e){if(e&&e.name==='AbortError')return}
   if(!done){
     const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));

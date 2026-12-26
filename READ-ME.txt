@@ -1,27 +1,20 @@
-THE LIFE APP - version 17 (log my day, one by one)
+#AluPatty LIFE APP - version 18 (new name)
 
 UPLOAD
-1. Unzip this folder.
-2. Rename  sw.js.txt  back to  sw.js
-   (File Explorer: View > Show > File name extensions must be ticked.)
-3. Go to github.com/Patty1078/2027-Resolution/upload/main
-4. Drag in ALL the files (index.html, sw.js, manifest.webmanifest and the 4 icon .png files).
-   Leave out this READ-ME. Same names replace the old ones.
-5. Click "Commit changes". Wait a minute or two.
-6. On the phone, open the app, close it fully, and open it again.
+1. Unzip, rename  sw.js.txt  back to  sw.js
+2. github.com/Patty1078/2027-Resolution/upload/main > drag in ALL the files
+   (index.html, sw.js, manifest.webmanifest and the 4 icon .png files;
+   leave out this READ-ME) > Commit changes.
+3. Wait 10 minutes, then swipe the app away in the app switcher and open it
+   again (twice if needed).
 
 THE NAME UNDER THE HOME-SCREEN ICON
-iPhone keeps the label it had when you added the icon ("2027"). Deleting the
-icon also deletes its data, so do it in this order:
+iPhone keeps the label the icon was added with. To change it (deleting the
+icon also deletes its data, so back up first):
   a) Goals tab > scroll down > Save a backup (save the file to Files).
   b) Delete the home-screen icon.
   c) Open the link in Safari > ... > Share > Add to Home Screen.
+     The name box will say "#AluPatty LIFE APP". It's long, so the home
+     screen will cut it short; you can edit it in that box (e.g. "AluPatty")
+     before tapping Add.
   d) Open the new icon > Goals tab > Restore from backup > pick the file.
-
-WHAT'S NEW IN 17
-- Check in tab > "Log my day, one by one": goes through every goal running
-  that day, then chores, groceries bought and anything thrown out, one
-  screen at a time. Anything already logged shows its value at the top.
-- Next / Back / Skip buttons, a progress bar you can tap to jump, and a
-  summary at the end showing what's logged and what isn't.
-- Pick another day in the date strip first to fill in a past day.
