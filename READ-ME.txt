@@ -1,19 +1,13 @@
-2027 Resolutions app - version 9
-(categories, Calendar reminders, plus trackers, goal dates and everything before)
-==================================================================================
+2027 Resolutions app - version 13.1
+(the demo now refreshes with sample data for every feature, including the household planner and wastage)
+=========================================================================================================
 
 UPDATING YOUR GITHUB SITE (keeps your data on the phone)
 1. Unzip, then rename "sw.js.txt" to "sw.js" (turn on File name extensions in File Explorer first).
 2. Go to https://github.com/Patty1078/2027-Resolution/upload/main
 3. Select all the files INSIDE this folder and drag them in (you can leave out this READ-ME).
-   Files with the same name are replaced, no need to delete anything.
 4. Click "Commit changes". Live in 1-2 minutes (Actions tab: green tick).
 5. On your iPhone, close the app fully and open it again (twice if needed).
 
-REMINDERS
-Open a goal > "Set a reminder" > pick time and days > "Add to Calendar".
-Your iPhone adds a repeating Calendar event with an alert. To change or stop it later,
-delete that event in the Calendar app. Try it with one goal first.
-
 DEMO
-Goals tab > "Open the demo", then tap "Reset" to load the new sample data.
+Goals tab > "Open the demo". It loads the new sample data by itself, no Reset needed.
