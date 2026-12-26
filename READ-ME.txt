@@ -1,20 +1,13 @@
-#AluPatty LIFE APP - version 18 (new name)
+#AluPatty LIFE APP - version 19 (waking temperature removed)
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
 2. github.com/Patty1078/2027-Resolution/upload/main > drag in ALL the files
    (index.html, sw.js, manifest.webmanifest and the 4 icon .png files;
    leave out this READ-ME) > Commit changes.
-3. Wait 10 minutes, then swipe the app away in the app switcher and open it
-   again (twice if needed).
+3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
 
-THE NAME UNDER THE HOME-SCREEN ICON
-iPhone keeps the label the icon was added with. To change it (deleting the
-icon also deletes its data, so back up first):
-  a) Goals tab > scroll down > Save a backup (save the file to Files).
-  b) Delete the home-screen icon.
-  c) Open the link in Safari > ... > Share > Add to Home Screen.
-     The name box will say "#AluPatty LIFE APP". It's long, so the home
-     screen will cut it short; you can edit it in that box (e.g. "AluPatty")
-     before tapping Add.
-  d) Open the new icon > Goals tab > Restore from backup > pick the file.
+WHAT'S NEW IN 19
+- Menstrual health: the waking temperature field and its chart are gone.
+  Ovulation now comes from a positive LH test if you log one, otherwise
+  from your cycle length.
