@@ -5,9 +5,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="apple-mobile-web-app-title" content="THE LIFE APP">
 <meta name="theme-color" content="#ffd23f">
-<title>2027 resolutions</title>
+<title>THE LIFE APP</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -32,8 +32,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 <style>
 .top{background:var(--field);color:var(--onfield)}
 .top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:20px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.yr{font-size:clamp(68px,18vw,124px);font-weight:900;line-height:.8;letter-spacing:-.045em}
-.top h1{font-size:clamp(24px,5vw,34px)}
+.brand{grid-column:1/-1}.brand h1{font-size:clamp(44px,13.5vw,88px);font-weight:900;line-height:.86;letter-spacing:-.04em;margin:0}.brand h1 span{display:block;font-size:.42em;letter-spacing:.02em;line-height:1;margin-bottom:2px}.brand p{font-size:17px;margin-top:8px}
+
 .top p{margin:6px 0 0;opacity:.92}
 .score{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .score:empty{display:none}
@@ -41,8 +41,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .score svg{width:15px;height:15px}
 </style>
 <header class="top"><div class="wrap">
-<div class="yr">2027</div>
-<div><h1>My resolutions</h1><p id="sub">&nbsp;</p></div>
+<div class="brand"><h1><span>THE</span> LIFE APP</h1><p id="sub">&nbsp;</p></div>
 <div class="score" id="score"></div>
 </div></header>
 
@@ -387,6 +386,56 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .lnk{color:var(--bad);font-weight:700;text-decoration:underline;padding:0;font-size:inherit}
 .gtr b small{display:block;font-size:11px;color:var(--mute);font-weight:500}
 .mrow.rw{grid-template-columns:148px minmax(0,1fr) 44px}
+.gtrb{width:100%;text-align:left;font:inherit;color:inherit}
+.gtrb:active{background:var(--line)}
+.chg{font-size:11px!important;font-weight:700!important;color:var(--mute)!important}
+.chg.up{color:#2f6bff!important}.chg.dn{color:#e39a00!important}
+.tchart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:220px;background:var(--card);border-radius:16px;padding:14px 8px 8px}
+.tb{display:grid;grid-template-rows:18px 1fr 26px;height:100%;align-items:end;text-align:center;min-width:0}
+.tb em{font-style:normal;font-size:10px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden}
+.tcol{background:var(--ok);border-radius:6px 6px 2px 2px;position:relative;overflow:hidden;align-self:end;display:flex;flex-direction:column;justify-content:flex-start}
+.tcol i{display:block;background:var(--badf);width:100%}
+.tb span{font-size:9.5px;color:var(--mute);line-height:1.15;white-space:nowrap;overflow:hidden;align-self:start;padding-top:4px}
+.tb.now span{color:var(--ink);font-weight:800}.tb.now .tcol{box-shadow:0 0 0 2px var(--ink)}
+.tb>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.row2.rb{align-items:end}
+.cph{display:block;font-size:13px;font-weight:700;color:#c2185b;margin-top:3px}
+@media (prefers-color-scheme:dark){.cph{color:#ff8fb6}}
+.painrow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.painrow button{min-height:40px;border-radius:9px;background:var(--card);font-weight:800;font-size:14px;color:var(--ink);box-shadow:inset 0 -4px 0 var(--pc)}
+.painrow button.on{background:var(--pc);color:#fff;box-shadow:none}
+.mgrid button.cpms{background:#fde2ec;color:#a3164f}
+.mgrid button.cov{box-shadow:inset 0 0 0 2px #8a3dff;color:#6a2bd1}
+.mgrid button.cov.cpr,.mgrid button.cov.cpms{box-shadow:inset 0 0 0 2px #8a3dff}
+.mgrid button.cfe{background:#ece3ff}
+.mgrid button.cpr:disabled,.mgrid button.cpms:disabled,.mgrid button.cov:disabled,.mgrid button.cfe:disabled{opacity:.8}
+.mgrid .lhp{position:absolute;top:2px;right:3px;font-size:8px;font-style:normal;font-weight:800;color:#8a3dff}
+@media (prefers-color-scheme:dark){.mgrid button.cpms{background:#4a1a2b;color:#ff8fb6}.mgrid button.cfe{background:#2c2147}.mgrid button.cov{color:#c3a2ff}}
+.lg.cpms{background:#fde2ec}.lg.cov{box-shadow:inset 0 0 0 2px #8a3dff}.lg.cfe{background:#ece3ff}
+.cleg{display:flex;flex-wrap:wrap;gap:4px 12px}.cleg>span{white-space:nowrap}
+.phs{background:var(--card);border-radius:16px;padding:14px 14px 10px}
+.phbar{position:relative;display:flex;height:22px;border-radius:11px;overflow:visible}
+.phbar>i{height:100%}.phbar>i:first-child{border-radius:11px 0 0 11px}.phbar>i:last-of-type{border-radius:0 11px 11px 0}
+.phbar s{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.ph-per{background:#e8457c}.ph-fol{background:#9fd8c4}.ph-ov{background:#8a3dff}.ph-lut{background:#ffd27a}.ph-pms{background:#f7a8c4}
+.phax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+.phlg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px}.phlg .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tchart2{background:var(--card);border-radius:16px;padding:10px;color:var(--ink)}.tchart2 svg{width:100%;height:auto;display:block}
+.mrow.pn2{grid-template-columns:50px minmax(0,1fr) 48px}.mrow.pn2 span{white-space:nowrap}
+.walking .score{display:none}.walking .brand h1{font-size:30px}.walking .brand h1 span{display:inline;font-size:1em}.walking .top .wrap{padding-bottom:12px}
+.walkb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:22px;font-weight:700}
+.walkb>span{width:34px;height:34px;border-radius:50%;background:var(--field);color:#1c1b19;display:grid;place-items:center;flex:none}.walkb>span svg{width:18px;height:18px}
+.walkb div{flex:1;min-width:0}.walkb b{display:block;font-size:16px}.walkb small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:2px}
+.walkh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.walkh .back{margin:0}.walkh span{font-weight:700;font-size:14px;color:var(--mute)}
+.wdots{display:flex;gap:4px;margin:4px 0 12px}.wdot{flex:1;height:8px;min-width:0;border-radius:4px;background:var(--line);padding:0}
+.wdot.ok{background:var(--ok)}.wdot.on{outline:2px solid var(--ink);outline-offset:1px}
+.wstepn{font-size:14px;color:var(--mute);margin:0 0 2px;font-weight:600}.wlog{color:var(--ok);font-weight:800}.wlog svg{width:12px;height:12px;vertical-align:-1px}
+.wtitle{font-size:clamp(26px,7vw,34px);margin:0 0 14px;line-height:1.1}
+.wnav{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px;padding:10px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.wnav .btn{min-height:52px;font-size:17px}
+.wrow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;width:100%;background:var(--card);border-radius:14px;padding:12px 14px}
+.wrow b{font-size:16px}.wrow em{grid-column:2;font-style:normal;font-size:13px;color:var(--mute)}
+.wck{grid-row:span 2;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.wck.ok{background:var(--ok);border-color:var(--ok);color:#fff}.wck svg{width:14px;height:14px}
 .pgroup{margin-bottom:12px}
 .demo b{display:block;font-size:15px}.demo span{font-size:13px;display:block;max-width:44ch}
 </style>
@@ -479,7 +528,7 @@ const PRESETS=[
   {cat:'Trackers',name:'Resting heart rate',kind:'measure',vals:1,unit:'bpm',logDays:3},
   {cat:'Trackers',name:'Hours of sleep',kind:'measure',vals:1,unit:'hours',logDays:7},
   {cat:'Trackers',name:'Waist size',kind:'measure',vals:1,unit:'cm',logDays:1},
-  {cat:'Trackers',name:'Period tracker',kind:'cycle',cycleLen:28,periodLen:5},
+  {cat:'Trackers',name:'Menstrual health',kind:'cycle',cycleLen:28,periodLen:5},
   {cat:'Break a habit',name:'Quit smoking',kind:'quit',target:30},
   {cat:'Break a habit',name:'No junk food',kind:'quit',target:21},
   {cat:'Break a habit',name:'No takeaways',kind:'quit',target:30},
@@ -567,12 +616,22 @@ const logDays=g=>g.kind==='measure'?Math.max(0,Math.min(7,Math.round(num(g.logDa
 const WEEKLY=g=>TRACK(g)||g.kind==='quit'||(g.kind==='measure'&&logDays(g)>0);
 const dayDone=(g,k)=>g.kind==='measure'?hasM(g,k):hit(g,val(g,k))>0;
 /* ---------- period tracker: g.c[date]={p:1,f:'l|m|h',s:[symptoms],n:'note'} ---------- */
-const SYMPTOMS=['Cramps','Headache','Bloating','Tiredness','Back pain','Tender breasts','Acne','Cravings','Mood changes','Spotting','Nausea','Trouble sleeping'];
+const SYMPTOMS=['Cramps','Headache','Bloating','Tiredness','Back pain','Tender breasts','Acne','Cravings','Mood changes','Spotting','Nausea','Trouble sleeping','Ovulation pain','Unusual discharge','High sex drive','Low sex drive','Pain during sex'];
+const MEDS=['Paracetamol','Ibuprofen','Mefenamic acid','Iron','Folic acid','Birth control pill'];
+const MUCUS={dry:'Dry',sticky:'Sticky',creamy:'Creamy',watery:'Watery',egg:'Egg-white, stretchy'};
+const LHT={neg:'Negative',pos:'Positive'};const SEXL={p:'Protected',u:'Unprotected'};
 const FLOWS={l:'Light',m:'Medium',h:'Heavy'};
 const cEntry=(g,k)=>{const e=g.c&&g.c[k];return e&&typeof e==='object'?e:null};
 const cIsP=(g,k)=>{const e=cEntry(g,k);return !!(e&&e.p)};
 const cSyms=(g,k)=>{const e=cEntry(g,k);return e&&Array.isArray(e.s)?e.s.filter(x=>typeof x==='string'):[]};
-const cHas=(g,k)=>{const e=cEntry(g,k);return !!(e&&(e.p||cSyms(g,k).length||(e.n&&String(e.n).trim())))};
+const cPain=(g,k)=>{const e=cEntry(g,k);const v=e&&e.pain;return Number.isInteger(v)&&v>=0&&v<=10?v:null};
+const cMeds=(g,k)=>{const e=cEntry(g,k);return e&&Array.isArray(e.m)?e.m.filter(x=>typeof x==='string'):[]};
+const cTemp=(g,k)=>{const e=cEntry(g,k);const v=e&&num(e.t);return v>30&&v<110?v:null};
+const cLH=(g,k)=>{const e=cEntry(g,k);return e&&LHT[e.lh]?e.lh:''};
+const cHas=(g,k)=>{const e=cEntry(g,k);return !!(e&&(e.p||cSyms(g,k).length||(e.n&&String(e.n).trim())||cPain(g,k)!=null||cMeds(g,k).length||MUCUS[e.mu]||cTemp(g,k)!=null||cLH(g,k)||SEXL[e.sx]))};
+const cFert=g=>g.fert!==false;
+const cLut=g=>Math.max(9,Math.min(18,Math.round(num(g.lut))||14));
+const cPms=g=>g.pms===0||g.pms==='0'?0:Math.max(0,Math.min(10,Math.round(num(g.pms))||5));
 function cPeriods(g){
   const ks=Object.keys(g.c||{}).filter(k=>validDay(k)&&cIsP(g,k)).sort();const out=[];
   for(const k of ks){const d=parse(k),last=out[out.length-1];
@@ -597,6 +656,44 @@ function cPredicted(g,info){
   for(let i=0;i<4;i++){const ss=s<T?null:s;if(ss)for(let j=0;j<info.avgP;j++)set.add(ymd(addDays(ss,j)));s=addDays(s,info.avgC)}
   return set;
 }
+/* ovulation: from a positive LH test (+1 day), confirmed by a temperature rise, otherwise next period minus the luteal phase */
+function cOv(g,I){
+  I=I||cInfo(g);if(!I.last)return null;const today=T<START?START:T,a=I.last.start;
+  const ks=Object.keys(g.c||{}).filter(k=>validDay(k)&&parse(k)>=a&&parse(k)<=today).sort();
+  let bbt=null;const tk=ks.filter(k=>cTemp(g,k)!=null);
+  for(let i=6;i+2<tk.length;i++){const base=Math.max(...tk.slice(i-6,i).map(k=>cTemp(g,k))),thr=base>45?0.4:0.2;
+    if([0,1,2].every(j=>cTemp(g,tk[i+j])>=base+thr)){bbt=addDays(parse(tk[i]),-1);break}}
+  const lh=ks.find(k=>cLH(g,k)==='pos');
+  if(bbt)return{d:bbt,src:'bbt'};
+  if(lh)return{d:addDays(parse(lh),1),src:'lh'};
+  const d=addDays(I.next,-cLut(g));return{d:d<=a?addDays(a,Math.max(1,Math.round(I.avgC/2))):d,src:'calc'};
+}
+function cMarks(g,I){
+  I=I||cInfo(g);const pms=new Set(),ov=new Set(),fert=new Set();if(!I.last)return{pms,ov,fert,cur:null};
+  const cur=cOv(g,I),L=cLut(g),P=cPms(g);let s=I.next;
+  const addOv=d=>{ov.add(ymd(d));if(cFert(g))for(let j=-5;j<=1;j++)fert.add(ymd(addDays(d,j)))};
+  addOv(cur.d);
+  for(let i=0;i<4;i++){for(let j=1;j<=P;j++)pms.add(ymd(addDays(s,-j)));if(i>0)addOv(addDays(s,-L));s=addDays(s,I.avgC)}
+  addOv(addDays(s,-L));
+  return{pms,ov,fert,cur};
+}
+function cPhase(g,I,d){
+  I=I||cInfo(g);if(!I.last)return null;d=d||(T<START?START:T);const o=cOv(g,I).d,k=ymd(d);
+  if(cIsP(g,k)||(I.onP&&d<=I.last.end))return{id:'per',txt:'Period'};
+  const toNext=Math.round((I.next-d)/864e5),dz=Math.round((d-o)/864e5);
+  if(Math.abs(dz)<=1)return{id:'ov',txt:'Ovulation window'};
+  if(dz<0)return{id:'fol',txt:'Follicular phase'};
+  if(toNext>=1&&toNext<=cPms(g))return{id:'pms',txt:'PMS days'};
+  return{id:'lut',txt:'Luteal phase'};
+}
+function cPhaseLine(g,I){
+  I=I||cInfo(g);if(!I.last)return'';const today=T<START?START:T,ph=cPhase(g,I,today),o=cOv(g,I),dz=Math.round((o.d-today)/864e5),toNext=Math.round((I.next-today)/864e5);
+  if(ph.id==='per')return'Period · menstrual phase';
+  if(ph.id==='fol')return`Follicular phase · ovulation ${dz===2?'in about 2 days':'around '+shortDate(o.d)}`;
+  if(ph.id==='ov')return`Ovulation window · ${o.src==='calc'?'estimated':o.src==='lh'?'from your LH test':'temperature rise seen'}`;
+  if(ph.id==='pms')return`PMS days · period in about ${toNext} ${toNext===1?'day':'days'}`;
+  const ps=addDays(I.next,-cPms(g));return`Luteal phase${cPms(g)&&ps>today?` · PMS days may start ${shortDate(ps)}`:''}`;
+}
 function cycleStatus(g){
   const I=cInfo(g),today=T<START?START:T;
   if(!I.last)return{cls:'',txt:'Log your first period'};
@@ -607,20 +704,22 @@ function cycleStatus(g){
   if(left===0)return{cls:'',txt:'Period expected today'};
   return{cls:'close',txt:`Period ${-left} ${-left===1?'day':'days'} later than expected`};
 }
-function cSymPatterns(g,info){
-  const map={};
-  for(const k of Object.keys(g.c||{})){if(!validDay(k))continue;for(const s of cSyms(g,k)){(map[s]=map[s]||[]).push(parse(k))}}
+function cSymPatterns(g,info,get){
+  const map={};get=get||cSyms;
+  for(const k of Object.keys(g.c||{})){if(!validDay(k))continue;for(const s of get(g,k)){(map[s]=map[s]||[]).push(parse(k))}}
   const starts=info.ps.map(p=>p.start);
   return Object.entries(map).map(([s,ds])=>{
-    const inP=[],before=[];
+    const inP=[],before=[],mid=[],L=cLut(g);
     for(const d of ds){const prev=starts.filter(x=>x<=d).pop(),nxt=starts.find(x=>x>d);
       const pp=prev&&info.ps.find(p=>+p.start===+prev);
       if(pp&&d<=pp.end)inP.push(Math.round((d-pp.start)/864e5)+1);
-      else if(nxt&&(nxt-d)/864e5<=7)before.push(Math.round((nxt-d)/864e5))}
+      else if(nxt&&(nxt-d)/864e5<=7)before.push(Math.round((nxt-d)/864e5));
+      else{const ne=nxt||(info.next&&d<info.next?info.next:null);if(ne&&Math.abs((ne-d)/864e5-L)<=2)mid.push(1)}}
     const n=ds.length;let when='on different days';
     const rng=a=>{a.sort((x,y)=>x-y);const lo=a[Math.floor(a.length*.2)],hi=a[Math.ceil(a.length*.8)-1];return lo===hi?`${lo}`:`${lo}–${hi}`};
     if(n>=2&&inP.length/n>=.6)when=`usually day ${rng(inP)} of your period`;
     else if(n>=2&&before.length/n>=.6){const r=rng(before);when=`often ${r} ${r==='1'?'day':'days'} before your period`}
+    else if(n>=2&&mid.length/n>=.6)when='usually around ovulation';
     return{s,n,when};
   }).sort((a,b)=>b.n-a.n);
 }
@@ -700,7 +799,7 @@ function targetTxt(g){
   const pt=periodTxt(g),sfx=pt?' · '+pt:'',inTxt=fullYear(g)?'in 2027':'in total';
   if(g.kind==='once')return`One-time goal${validDay(g.due)?' · by '+shortDate(parse(g.due)):''}${stepsOf(g).length?` · ${stepsOf(g).length} steps`:''}`;
   if(g.kind==='quit')return`Break a habit · aim ${aimOf(g)} days in a row${sfx}`;
-  if(g.kind==='cycle'){const I=cInfo(g);return`Period tracker · ${I.fromHistory?'average':'usual'} cycle ${I.avgC} days · period ${I.avgP} days`}
+  if(g.kind==='cycle'){const I=cInfo(g);return`Menstrual health · ${I.fromHistory?'average':'usual'} cycle ${I.avgC} days · period ${I.avgP} days`}
   if(g.kind==='measure'){const t=[0,1].slice(0,mVals(g)).map(i=>mTarget(g,i));const tt=t.some(x=>x!=null)?` · target ${mVals(g)===2?t.map(x=>x==null?'–':fmt(x)).join('/'):fmt(t[0])}${mUnit(g)?' '+mUnit(g):''}`:'';
     return`Tracker${mVals(g)===2?` · ${mLab(g,0)} / ${mLab(g,1)}`:''}${tt}${logDays(g)?` · log ${logDays(g)===7?'daily':logDays(g)+'× a week'}`:''}${sfx}`}
   if(g.kind==='habit'){const pd=perDay(g)>1?`${perDay(g)}× a day · `:'';
@@ -863,10 +962,15 @@ function seedDemo(){
       m:(()=>{const m={};let i=0;for(const d of days){i++;if(rnd()<.8)m[ymd(d)]=[Math.round((84-i*.032+(rnd()-.5)*.9)*10)/10]}return m})(),reward:{type:'target',every:1,text:'New wardrobe piece'}},
     {id:'d10',cat:'health',name:'Blood pressure',kind:'measure',vals:2,labels:['High','Low'],unit:'mmHg',goal1:120,goal2:80,logDays:3,color:'#ff4d2e',order:O+0.7,from:'2027-01-01',to:'2027-12-31',log:{},
       m:(()=>{const m={};let i=0;for(const d of days){i++;if([1,3,5].includes(d.getDay()))m[ymd(d)]=[Math.round(134-i*.045+(rnd()-.5)*8),Math.round(88-i*.04+(rnd()-.5)*6)]}return m})()},
-    {id:'d15',cat:'health',name:'Period tracker',kind:'cycle',cycleLen:28,periodLen:5,color:'#e8457c',order:O+0.9,log:{},c:(()=>{const c={};const starts=['2027-01-04','2027-02-01','2027-03-02','2027-03-30','2027-04-29','2027-05-27'];
-      for(const st of starts){const d0=parse(st);const L=st==='2027-03-02'?6:5;for(let i=0;i<L;i++){const k=ymd(addDays(d0,i));c[k]={p:1,f:i===0?'m':i<3?'h':'l',s:i===0?['Cramps','Tiredness']:i===1?['Cramps']:[],n:''}}
-        const b2=ymd(addDays(d0,-2)),b1=ymd(addDays(d0,-1));if(addDays(d0,-2)>=START){c[b2]={p:0,f:'',s:['Headache','Bloating'],n:''};c[b1]={p:0,f:'',s:['Bloating','Cravings'],n:''}}}
-      c['2027-06-15']={p:0,f:'',s:['Headache'],n:''};c['2027-06-16']={p:0,f:'',s:['Bloating','Cravings'],n:''};return c})()},
+    {id:'d15',cat:'health',name:'Menstrual health',kind:'cycle',cycleLen:28,periodLen:5,pms:5,lut:14,color:'#e8457c',order:O+0.9,log:{},c:(()=>{const c={};const starts=['2027-01-04','2027-02-01','2027-03-02','2027-03-30','2027-04-29','2027-05-27'];
+      for(const st of starts){const d0=parse(st);const L=st==='2027-03-02'?6:5;for(let i=0;i<L;i++){const k=ymd(addDays(d0,i));c[k]={p:1,f:i===0?'m':i<3?'h':'l',s:i===0?['Cramps','Tiredness']:i===1?['Cramps']:[],n:'',pain:[6,5,3,2,1,1][i]+(st==='2027-03-02'&&i<2?2:0)};if(i===0)c[k].m=['Mefenamic acid'];if(i===1)c[k].m=['Paracetamol'];if(i<3)c[k].m=(c[k].m||[]).concat('Iron')}
+        const b2=ymd(addDays(d0,-2)),b1=ymd(addDays(d0,-1));if(addDays(d0,-2)>=START){c[b2]={p:0,f:'',s:['Headache','Bloating'],n:'',pain:2};c[b1]={p:0,f:'',s:['Bloating','Cravings'],n:''}}
+        const ov=addDays(d0,13);if(ov>=START&&ov<T){c[ymd(ov)]=Object.assign(c[ymd(ov)]||{p:0,f:'',n:''},{s:['Ovulation pain','High sex drive'],mu:'egg',pain:2})}}
+      const temps=[36.35,36.3,36.4,36.32,36.28,36.36,36.3,36.34,36.38,36.31,36.33,36.29,36.36,36.32,36.62,36.68,36.7,36.66,36.72,36.69,36.71,36.65];
+      temps.forEach((t,i)=>{const k=ymd(addDays(parse('2027-05-27'),i));if(parse(k)<=T){c[k]=Object.assign(c[k]||{p:0,f:'',s:[],n:''},{t})}});
+      ['2027-06-06','2027-06-07','2027-06-08'].forEach((k,i)=>{c[k]=Object.assign(c[k]||{p:0,f:'',s:[],n:''},{lh:i===2?'pos':'neg',mu:i===0?'creamy':'egg'})});
+      c['2027-06-05'].sx='p';c['2027-06-09']=Object.assign(c['2027-06-09']||{p:0,f:'',s:[],n:''},{sx:'p'});
+      c['2027-06-15']=Object.assign(c['2027-06-15']||{},{p:0,f:'',s:['Headache'],n:'',pain:3,m:['Paracetamol']});c['2027-06-16']=Object.assign(c['2027-06-16']||{},{p:0,f:'',s:['Bloating','Cravings'],n:''});return c})()},
     {id:'d13',cat:'career',name:'Get a project management certificate',kind:'once',due:'2027-10-31',target:1,color:'#8a3dff',order:O+9,log:{},steps:[{id:'c1',t:'Choose the course',done:'2027-01-20'},{id:'c2',t:'Finish module 1',done:'2027-03-30'},{id:'c3',t:'Finish module 2',done:'2027-06-02'},{id:'c4',t:'Pass the exam',done:''}]},
     {id:'d14',cat:'career',name:'Coffee with someone new at work',kind:'habit',per:'month',target:2,color:'#0096b8',order:O+10,log:{'2027-01-12':1,'2027-01-26':1,'2027-02-09':1,'2027-02-23':1,'2027-03-16':1,'2027-04-06':1,'2027-04-20':1,'2027-05-11':1,'2027-05-25':1,'2027-06-08':1}},
     {id:'d11',cat:'health',name:'Dry January',kind:'quit',since:'2027-01-01',to:'2027-01-31',target:31,color:'#8a3dff',order:O+7,log:{}},
@@ -891,13 +995,15 @@ function seedDemo(){
       {id:'b4',name:'Dish soap',qty:2,unit:'bottle',cat:'Household',done:'',added:ymd(T)},{id:'b5',name:'Non-stick pan',qty:1,unit:'pcs',cat:'Utensils',done:'',added:ymd(T)},{id:'b6',name:'Phone charger',qty:1,unit:'pcs',cat:'Electronics',done:'',added:ymd(T)},
       {id:'b7',name:'Shampoo',qty:1,unit:'bottle',cat:'Personal care',done:'',added:ymd(T)},{id:'b8',name:'Lemons',qty:6,unit:'pcs',cat:'Groceries',done:ymd(addDays(T,-1)),added:ymd(addDays(T,-3))}];
     HM.log.push({id:'glb8',date:ymd(addDays(T,-1)),name:'Lemons',qty:6,unit:'pcs',src:'buy:b8'});
+    {const mm=monOf(T),q=[3,4,3.5,4,5,4,3,4.5,4,5,4,3];for(let i=0;i<12;i++){const k=ymd(addDays(mm,-7*(11-i)+1));if(k<=ymd(T))HM.log.push({id:'gm'+i,date:k,name:'Milk',qty:q[i],unit:'L',src:''})}
+     for(let i=0;i<6;i++){const k=ymd(addDays(mm,-14*i+3));if(k<=ymd(T))HM.log.push({id:'gs'+i,date:k,name:'Spinach',qty:2,unit:'bunch',src:''})}}
     HM.waste=[{id:'w1',date:ymd(addDays(T,-14)),name:'Spinach',type:'grocery',qty:1,unit:'bunch',portion:'',reason:'Went off or expired'},{id:'w2',date:ymd(addDays(T,-11)),name:'Dal tadka',type:'cooked',qty:'',unit:'',portion:'half',reason:'Cooked too much'},
       {id:'w3',date:ymd(addDays(T,-8)),name:'Bread',type:'grocery',qty:3,unit:'pcs',portion:'',reason:'Went off or expired'},{id:'w4',date:ymd(addDays(T,-5)),name:'Tomatoes',type:'grocery',qty:250,unit:'g',portion:'',reason:'Forgot about it'},
       {id:'w5',date:ymd(addDays(T,-2)),name:'Paneer curry',type:'cooked',qty:'',unit:'',portion:'bit',reason:'Cooked too much'},{id:'w6',date:ymd(addDays(T,-2)),name:'Spinach',type:'grocery',qty:0.5,unit:'bunch',portion:'',reason:'Went off or expired'}];saveH()}
   const earned=allEarned();earned.slice(0,Math.max(0,earned.length-2)).forEach(x=>{if(x.g)x.g.rclaim=Object.assign({},x.g.rclaim||{},{[x.key]:{on:'2027-06-01',text:x.text}})});
   cache();saveJ();saveS();try{localStorage.setItem(LS+':seeded',DEMO_SEED);localStorage.removeItem(LS+':fold');localStorage.removeItem(LS+':catf')}catch(e){}fold={};catf='all';
 }
-const DEMO_SEED='13';
+const DEMO_SEED='17';
 if(DEMO){let seeded=null;try{seeded=localStorage.getItem(LS+':seeded')}catch(e){}if(seeded!==DEMO_SEED)setTimeout(()=>{seedDemo();render();checkNew()},0)}
 const demoBar=()=>DEMO?`<div class="demo"><div><b>Demo mode</b><span>Pretending it's ${longDate(T)} 2027, with sample data. Your real goals aren't touched.</span></div><div class="chips" style="margin:0"><button class="btn sm" data-demoexit>Exit demo</button><button class="btn alt sm" data-demoreset>Reset</button></div></div>`:'';
 let pending=false;
@@ -980,12 +1086,12 @@ function buildIcs(gid,r){
   const days=(r.days||[]).slice().sort();let d=new Date(rg.from);
   for(let i=0;i<8&&!days.includes((d.getDay()+6)%7);i++)d=addDays(d,1);
   const[h,m]=r.time.split(':').map(Number),endT=`${pad((h+(m+10>=60?1:0))%24)}:${pad((m+10)%60)}`;
-  const title=g?g.name:'Check in on your 2027 resolutions';
+  const title=g?g.name:'Check in on The Life App';
   const desc=g?`Time for: ${g.name}. Open your 2027 app to log it.`:'Open your 2027 app and check in on your goals.';
   const url=location.href.split('?')[0].split('#')[0];
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const rule=days.length===7?'FREQ=DAILY':`FREQ=WEEKLY;BYDAY=${days.map(i=>DAYCODE[i]).join(',')}`;
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//2027 Resolutions//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Life App//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
     `UID:${(g?g.id:'app')}-${Date.now()}@2027-resolutions`,`DTSTAMP:${stamp}`,`DTSTART:${icsDT(d,r.time)}`,`DTEND:${icsDT(endT<r.time?addDays(d,1):d,endT)}`,
     `RRULE:${rule};UNTIL=${icsDT(rg.to,'23:59')}`,`SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc(desc)}`,`URL:${url}`,'TRANSP:TRANSPARENT',
     'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
@@ -1161,31 +1267,55 @@ function cycleCard(g){
   const c=colorOf(g),id=esc(g.id),st=cycleStatus(g),I=cInfo(g),k=ui.sel,e=cEntry(g,k),can=canLog(k);
   const isP=cIsP(g,k),prevP=cIsP(g,ymd(addDays(parse(k),-1))),syms=cSyms(g,k);
   const btn=isP?'On my period · undo':prevP?'Still on my period':'Period started';
-  const extra=(e&&e.p&&e.f?FLOWS[e.f]+' flow':'')+(syms.length?((e&&e.p&&e.f)?' · ':'')+syms.join(', '):'');
-  return `<article class="card ac" style="--c:${c}"><button class="open" data-open="${id}"><b>${esc(g.name)}</b><div class="meta"><span class="pill ${I.onP?'s-per':st.cls==='close'?'s-open':''}">${esc(st.txt)}</span></div><span>${I.last?`Last period started ${shortDate(I.last.start)}${I.next&&!I.onP?` · next around ${shortDate(I.next)}`:''}`:'Tap "Period started" on the first day of your period'}</span>${extra?`<span class="cx">${esc(extra)}</span>`:''}</button>
-  <div class="cyc"><button class="pbtn${isP?' on':''}" data-cper="${id}" aria-pressed="${isP}" ${can?'':'disabled'}>${btn}</button><button class="btn alt sm" data-cdd="${k}" data-g="${id}" ${can?'':'disabled'}>${syms.length||(e&&e.n)||(e&&e.f)?'Edit day':'Symptoms and flow'}</button></div></article>`;
+  const pn=cPain(g,k),meds=cMeds(g,k);
+  const extra=[e&&e.p&&e.f?FLOWS[e.f]+' flow':'',pn!=null?`Pain ${pn}/10`:'',meds.length?meds.join(', '):'',syms.join(', ')].filter(Boolean).join(' · ');
+  const phl=cPhaseLine(g,I);
+  return `<article class="card ac" style="--c:${c}"><button class="open" data-open="${id}"><b>${esc(g.name)}</b><div class="meta"><span class="pill ${I.onP?'s-per':st.cls==='close'?'s-open':''}">${esc(st.txt)}</span></div><span>${I.last?`Last period started ${shortDate(I.last.start)}${I.next&&!I.onP?` · next around ${shortDate(I.next)}`:''}`:'Tap "Period started" on the first day of your period'}</span>${phl?`<span class="cph">${esc(phl)}</span>`:''}${extra?`<span class="cx">${esc(extra)}</span>`:''}</button>
+  <div class="cyc"><button class="pbtn${isP?' on':''}" data-cper="${id}" aria-pressed="${isP}" ${can?'':'disabled'}>${btn}</button><button class="btn alt sm" data-cdd="${k}" data-g="${id}" ${can?'':'disabled'}>${cHas(g,k)&&!(isP&&!e.f&&!syms.length&&pn==null&&!meds.length)?'Edit day':'Log the day'}</button></div></article>`;
 }
 function cAll(g){const x=Array.isArray(g.symx)?g.symx.filter(v=>typeof v==='string'):[];return SYMPTOMS.concat(x.filter(v=>!SYMPTOMS.includes(v)))}
+function mAll(g){const x=Array.isArray(g.medx)?g.medx.filter(v=>typeof v==='string'):[];return MEDS.concat(x.filter(v=>!MEDS.includes(v)))}
 function openCForm(gid,k){const g=find(gid);if(!g||!canLog(k))return;const e=cEntry(g,k)||{};
-  ui.cf={gid,k,p:!!e.p,f:e.f||'',s:Array.isArray(e.s)?e.s.slice():[],n:e.n||'',had:cHas(g,k)};renderCForm()}
+  ui.cf={gid,k,p:!!e.p,f:e.f||'',s:Array.isArray(e.s)?e.s.slice():[],n:e.n||'',pain:cPain(g,k),m:cMeds(g,k).slice(),mu:MUCUS[e.mu]?e.mu:'',lh:cLH(g,k),t:cTemp(g,k)??'',sx:SEXL[e.sx]?e.sx:'',had:cHas(g,k)};renderCForm()}
 function renderCForm(){
   const f=ui.cf,m=$('#modal');if(!f){m.innerHTML='';return}const g=find(f.gid);
+  const chipset=(list,sel,attr)=>list.map(x=>`<button class="chip${sel.includes(x)?' on':''}" data-${attr}="${esc(x)}" aria-pressed="${sel.includes(x)}">${esc(x)}</button>`).join('');
+  const st=m.querySelector('.sheet'),top=st?st.scrollTop:0;
   m.innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cf-h">
   <h2 id="cf-h">${longDate(parse(f.k))}</h2>
   <div class="lbl">Period</div>
   <div class="seg"><button data-cfp="1" class="${f.p?'on':''}">On my period</button><button data-cfp="0" class="${!f.p?'on':''}">No period</button></div>
   ${f.p?`<div class="lbl">Flow</div><div class="seg3">${Object.entries(FLOWS).map(([k,l])=>`<button data-cff="${k}" class="${f.f===k?'on':''}">${l}</button>`).join('')}</div>`:''}
+  <div class="lbl">Pain level${f.pain!=null?` · <b>${f.pain}/10</b>`:''}</div>
+  <div class="painrow" role="group" aria-label="Pain level from 0 to 10">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-cfpain="${n}" class="${f.pain===n?'on':''}" style="--pc:${n===0?'#1f9d55':n<=3?'#7cbf3a':n<=6?'#f0a500':n<=8?'#f06a2a':'#d9302c'}" aria-pressed="${f.pain===n}">${n}</button>`).join('')}</div>
+  <p class="hint" style="margin:4px 0 14px">0 no pain · 5 hard to ignore · 10 worst imaginable. Tap again to clear.</p>
+  <div class="lbl">Medicines taken</div>
+  <div class="chips" style="margin:0 0 10px">${chipset(mAll(g),f.m,'cfm')}</div>
+  <div class="radd" style="margin:0 0 14px"><input type="text" id="cf-mnew" maxlength="30" placeholder="Add a medicine" autocomplete="off"><button class="btn alt" data-cfmadd>Add</button></div>
   <div class="lbl">Symptoms</div>
-  <div class="chips" style="margin:0 0 10px">${cAll(g).map(x=>`<button class="chip${f.s.includes(x)?' on':''}" data-cfs="${esc(x)}" aria-pressed="${f.s.includes(x)}">${esc(x)}</button>`).join('')}</div>
+  <div class="chips" style="margin:0 0 10px">${chipset(cAll(g),f.s,'cfs')}</div>
   <div class="radd" style="margin:0 0 14px"><input type="text" id="cf-new" maxlength="24" placeholder="Add your own symptom" autocomplete="off"><button class="btn alt" data-cfadd>Add</button></div>
+  <h3 class="sec" style="margin:18px 0 4px">Ovulation signs <small class="mute" style="font-weight:600;font-size:13px">optional</small></h3>
+  <div class="lbl">Cervical mucus</div>
+  <div class="chips" style="margin:0 0 12px">${Object.entries(MUCUS).map(([k,l])=>`<button class="chip${f.mu===k?' on':''}" data-cfmu="${k}" aria-pressed="${f.mu===k}">${l}</button>`).join('')}</div>
+  <div class="lbl">Ovulation (LH) test</div>
+  <div class="seg3"><button data-cflh="" class="${!f.lh?'on':''}">Not taken</button><button data-cflh="neg" class="${f.lh==='neg'?'on':''}">Negative</button><button data-cflh="pos" class="${f.lh==='pos'?'on':''}">Positive</button></div>
+  <label>Waking temperature (°C or °F)<input type="number" id="cf-temp" inputmode="decimal" step="0.01" min="30" max="110" value="${esc(f.t)}" placeholder="e.g. 36.45"></label>
+  <h3 class="sec" style="margin:18px 0 4px">Intimacy <small class="mute" style="font-weight:600;font-size:13px">optional, private</small></h3>
+  <div class="seg3"><button data-cfsx="" class="${!f.sx?'on':''}">None</button><button data-cfsx="p" class="${f.sx==='p'?'on':''}">Protected</button><button data-cfsx="u" class="${f.sx==='u'?'on':''}">Unprotected</button></div>
   <label>Note (optional)<textarea id="cf-note" maxlength="300" placeholder="Anything else about today">${esc(f.n)}</textarea></label>
   <div class="acts">${f.had?'<button class="btn warn" data-cfclear>Clear day</button>':''}<button class="btn alt" data-cfcancel>Cancel</button><button class="btn" data-cfsave>Save</button></div>
   </div></div>`;
+  const ns=m.querySelector('.sheet');if(ns&&top)ns.scrollTop=top;
 }
+function cfRead(){const f=ui.cf;if(!f)return;const nt=$('#cf-note');if(nt)f.n=nt.value;const tp=$('#cf-temp');if(tp)f.t=tp.value}
 function saveCForm(clear){
-  const f=ui.cf,g=find(f.gid);if(!g)return;const nt=$('#cf-note');if(nt)f.n=nt.value;
-  const c=Object.assign({},g.c||{});
-  if(clear||(!f.p&&!f.s.length&&!f.n.trim()))delete c[f.k];else c[f.k]={p:f.p?1:0,f:f.p?f.f:'',s:f.s.slice(0,30),n:f.n.trim().slice(0,300)};
+  const f=ui.cf,g=find(f.gid);if(!g)return;cfRead();
+  const c=Object.assign({},g.c||{}),t=num(f.t),tv=t>30&&t<110?Math.round(t*100)/100:null;
+  const e={p:f.p?1:0,f:f.p?f.f:'',s:f.s.slice(0,30),n:(f.n||'').trim().slice(0,300)};
+  if(f.pain!=null)e.pain=f.pain;if(f.m.length)e.m=f.m.slice(0,20);if(f.mu)e.mu=f.mu;if(f.lh)e.lh=f.lh;if(tv!=null)e.t=tv;if(f.sx)e.sx=f.sx;
+  const empty=!e.p&&!e.s.length&&!e.n&&e.pain==null&&!e.m&&!e.mu&&!e.lh&&e.t==null&&!e.sx;
+  if(clear||empty)delete c[f.k];else c[f.k]=e;
   g.c=c;cache();ui.cf=null;renderCForm();render();toast(clear?'Day cleared':'Saved');
 }
 function cardHtml(g,s,w,can){
@@ -1234,6 +1364,7 @@ function viewToday(){
   ${rd!=null?`<button class="rban" data-reflect="${rd}"><div>Time to reflect on ${MONF[rd]}<span>Rate the month, a highlight and a lesson</span></div>›</button>`:''}
   <div class="strip"><button class="arrow" data-shift="-1" aria-label="Previous day" ${s<=START?'disabled':''}>‹</button><div class="days">${days}</div><button class="arrow" data-shift="1" aria-label="Next day" ${s>=lastDay?'disabled':''}>›</button></div>
   <h2 class="when">${ui.sel===ymd(T)?'Today · ':''}${longDate(s)}</h2>
+  ${can?`<button class="walkb" data-walk><span>${CHECK}</span><div><b>Log ${ui.sel===ymd(T)?'my day':'this day'}, one by one</b><small>Goes through every goal, chores, groceries and wastage</small></div>›</button>`:''}
   ${catBar()}
   <div class="list">${cards}</div>
   <div class="chips" style="margin-top:14px"><button class="chip" data-new>+ Add a resolution</button><button class="chip" data-go="journal">+ Log a win</button></div>`;
@@ -1250,7 +1381,7 @@ function viewProgress(){
     if(g.kind==='once'){const n=stepsOf(g).length,f=onceFrac(g);
       return `<button class="prow" data-open="${id}" style="--c:${colorOf(g)};--f:${FILL[st.cls]||'var(--ok)'}">${head}<div class="bar"><i style="width:${f*100}%"></i></div><div class="pn"><span><b>${g.doneOn?'Achieved':n?`${stepsDone(g)} of ${n} steps`:'Not done yet'}</b>${validDay(g.due)?` · due ${shortDate(parse(g.due))}`:''}</span><span>${Math.round(f*100)}%</span></div></button>`}
     if(g.kind==='cycle'){const I=cInfo(g);
-      return `<button class="prow" data-open="${id}" style="--c:${colorOf(g)}">${head}<div class="pn"><span>${I.last?`Last period ${shortDate(I.last.start)} · ${I.fromHistory?'average':'usual'} cycle ${I.avgC} days`:'No periods logged yet'}</span><span>${I.next&&!I.onP&&I.last?'Next ~'+shortDate(I.next):''}</span></div></button>`}
+      return `<button class="prow" data-open="${id}" style="--c:${colorOf(g)}">${head}<div class="pn"><span>${I.last?`Last period ${shortDate(I.last.start)} · ${I.fromHistory?'average':'usual'} cycle ${I.avgC} days`:'No periods logged yet'}</span><span>${I.next&&!I.onP&&I.last?'Next ~'+shortDate(I.next):''}</span></div>${I.last?`<div class="meta"><span class="pill s-per">${esc(cPhaseLine(g,I))}</span></div>`:''}</button>`}
     if(g.kind==='measure'){const f=mFrac(g),s0=mStats(g,0),wkS=WEEKLY(g)&&active(g,w)?wk(g,w):null;
       const txt=s0?`<b>${esc(mPair(g,g.m[s0.lastDate],true))}</b> · started ${esc(mPair(g,g.m[readings(g)[0]],false))}${hasMTarget(g)?` · target ${esc([0,1].slice(0,mVals(g)).map(i=>mTarget(g,i)==null?'–':fmt(mTarget(g,i))).join('/'))}`:''}`:'No readings yet';
       return `<button class="prow" data-open="${id}" style="--c:${colorOf(g)};--f:${FILL[st.cls]}">${head}${f!=null?`<div class="bar"><i style="width:${Math.round(f*100)}%"></i></div>`:spark(g)}<div class="pn"><span>${txt}</span><span>${f!=null?Math.round(f*100)+'%':''}</span></div>${wkS&&T>=START?`<div class="meta"><span class="pill s-${wkS.state}">${esc(pillTxt(g,wkS,w))}</span></div>`:''}</button>`}
@@ -1340,26 +1471,68 @@ function detailMeasure(g){
   ${rk.length?`<h3 class="sec">Readings · ${rk.length}</h3>${rows}${rk.length>20&&!ui.mall?'<p><button class="btn alt sm" data-mall>Show all readings</button></p>':''}`:''}
   <p style="margin-top:22px"><button class="btn alt" data-edit="${esc(g.id)}">Edit tracker</button></p>`;
 }
+function cPhaseStrip(g,I){
+  if(!I.last)return'';const today=T<START?START:T,a=I.last.start,len=Math.max(I.avgC,Math.round((I.next-a)/864e5)),o=cOv(g,I),od=Math.round((o.d-a)/864e5),P=cPms(g);
+  const per=Math.min(len,I.onP?Math.max(I.avgP,Math.round((I.last.end-a)/864e5)+1):I.last.len),cd=Math.round((today-a)/864e5);
+  const segs=[['per','Period',0,per],['fol','Follicular',per,Math.max(per,od-1)],['ov','Ovulation',Math.max(per,od-1),Math.min(len,od+2)],['lut','Luteal',Math.min(len,od+2),Math.max(Math.min(len,od+2),len-P)],['pms','PMS',Math.max(Math.min(len,od+2),len-P),len]];
+  const bar=segs.filter(x=>x[3]>x[2]).map(x=>`<i class="ph-${x[0]}" style="width:${(x[3]-x[2])/len*100}%"></i>`).join('');
+  const lab=segs.filter(x=>x[3]>x[2]).map(x=>`<span><i class="lg ph-${x[0]}"></i>${x[1]}${x[0]==='ov'?` ~${shortDate(o.d)}`:''}</span>`).join('');
+  const pos=Math.max(0,Math.min(100,(cd+.5)/len*100));
+  return `<div class="phs"><div class="phbar">${bar}${cd<len?`<s style="left:${pos}%"></s>`:''}</div><div class="phax"><span>Day 1 · ${shortDate(a)}</span><span>Day ${len} · ${shortDate(addDays(a,len-1))}</span></div><div class="phlg">${lab}</div></div>`;
+}
+function cTempChart(g,I){
+  if(!I.last)return'';const a=addDays(I.last.start,-0),today=T<START?START:T;
+  const pts=[];for(let d=new Date(a);d<=today;d=addDays(d,1)){const v=cTemp(g,ymd(d));if(v!=null)pts.push([Math.round((d-a)/864e5)+1,v])}
+  if(pts.length<3)return'';const len=Math.max(I.avgC,pts[pts.length-1][0]),lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),pad=(hi-lo)*.15||.1;
+  const W=320,H=120,x=d=>8+(d-1)/(len-1||1)*(W-16),y=v=>H-14-(v-(lo-pad))/((hi+pad)-(lo-pad))*(H-28);
+  const o=cOv(g,I),od=Math.round((o.d-a)/864e5)+1;
+  return `<h3 class="sec">Waking temperature this cycle</h3><div class="tchart2"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Waking temperature this cycle">${od>=1&&od<=len?`<line x1="${x(od)}" x2="${x(od)}" y1="6" y2="${H-14}" stroke="#8a3dff" stroke-dasharray="3 3"/><text x="${x(od)+4}" y="14" font-size="10" fill="#8a3dff">ovulation${o.src==='calc'?' (est.)':''}</text>`:''}<polyline fill="none" stroke="#e8457c" stroke-width="2" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>${pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.6" fill="#e8457c"/>`).join('')}<text x="8" y="${H-2}" font-size="10" fill="currentColor" opacity=".6">Day 1</text><text x="${W-8}" y="${H-2}" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">Day ${len}</text><text x="${W-8}" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">${fmt(hi)}°</text><text x="${W-8}" y="${H-18}" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">${fmt(lo)}°</text></svg></div>
+  <p class="hint">${o.src==='bbt'?`Your temperature rose and stayed up from ${shortDate(addDays(o.d,1))}, which usually means ovulation happened around ${shortDate(o.d)}.`:'A rise of about 0.2°C that lasts 3 days usually means ovulation has just happened. Take it at the same time each morning before getting up.'}</p>`;
+}
+function cPainMeds(g,I){
+  const ks=Object.keys(g.c||{}).filter(validDay);const pd=ks.filter(k=>cPain(g,k)!=null);
+  let out='';
+  if(pd.length){const ps=I.ps.slice(-3),byDay={};
+    for(const p of ps)for(let i=0;i<p.len;i++){const v=cPain(g,ymd(addDays(p.start,i)));if(v!=null)(byDay[i+1]=byDay[i+1]||[]).push(v)}
+    const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10;
+    const pv=Object.values(byDay).flat(),max=pd.reduce((m,k)=>cPain(g,k)>cPain(g,m)?k:m,pd[0]);
+    const rows=Object.entries(byDay).sort((a,b)=>a[0]-b[0]).slice(0,7).map(([d,a])=>{const v=avg(a);return `<div class="mrow pn2" style="--f:${v<=3?'#7cbf3a':v<=6?'#f0a500':'#d9302c'}"><span>Day ${d}</span><div class="bar"><i style="width:${v*10}%"></i></div><em>${fmt(v)}/10</em></div>`}).join('');
+    out+=`<div class="tiles" style="margin-bottom:12px">${tile('Average pain on period days',pv.length?`${fmt(avg(pv))}<small style="font-size:15px">/10</small>`:'–')}${tile('Worst day logged',`${cPain(g,max)}<small style="font-size:15px">/10</small> <span style="font-size:14px;font-weight:600">${shortDate(parse(max))}</span>`)}</div>
+    ${rows?`<p class="lbl" style="margin:6px 0">Average pain by day of period (last ${ps.length} ${ps.length===1?'period':'periods'})</p><div class="months">${rows}</div>`:''}`}
+  const mp=cSymPatterns(g,I,cMeds).slice(0,6);
+  if(mp.length)out+=`<p class="lbl" style="margin:14px 0 6px">Medicines</p>${mp.map(x=>`<div class="witem"><div><b>${esc(x.s)}</b><span>${x.n} ${x.n===1?'day':'days'} · ${esc(x.when)}</span></div></div>`).join('')}`;
+  return out;
+}
 function detailCycle(g){
-  const c=colorOf(g),I=cInfo(g),st=cycleStatus(g),pred=cPredicted(g,I);
+  const c=colorOf(g),I=cInfo(g),st=cycleStatus(g),pred=cPredicted(g,I),M=cMarks(g,I),o=M.cur;
   if(ui.month==null)ui.month=(T<START?START:lastDay).getMonth();
   const reg=I.range==null?'Needs 3 periods':I.range<=7?'Regular':`Varies by ${I.range} days`;
+  const today=T<START?START:T,pmsStart=I.last&&cPms(g)?addDays(I.next,-cPms(g)):null;
   const tiles=[tile('Now',`<span style="font-size:19px">${esc(st.txt)}</span>`,'big'),tile('Next period',I.next&&I.last?(I.onP?shortDate(I.next)+'*':shortDate(I.next)):'–'),
+    tile(o&&o.src!=='calc'?'Ovulation':'Ovulation (estimate)',o?`${shortDate(o.d)}<small style="display:block;font-size:12px;font-weight:600;opacity:.75">${o.src==='lh'?'from LH test':o.src==='bbt'?'temperature rise':'from cycle length'}</small>`:'–'),
+    tile('PMS days from',pmsStart?shortDate(pmsStart):'–'),
     tile(I.fromHistory?'Average cycle':'Usual cycle',`${I.avgC} days`),tile(I.fromHistory?'Average period':'Usual period',`${I.avgP} days`),tile('Periods logged',I.ps.length),tile('Regularity',`<span style="font-size:19px">${esc(reg)}</span>`)].join('');
-  const cell=dt=>{const k=ymd(dt),isP=cIsP(g,k),pr=!isP&&pred.has(k),sy=cSyms(g,k).length||(cEntry(g,k)&&cEntry(g,k).n),fut=dt>T;
-    return `<button data-cdd="${k}" data-g="${esc(g.id)}" class="${isP?'cp':''}${pr?' cpr':''}${k===ymd(T)?' t':''}" ${fut?'disabled':''} aria-label="${longDate(dt)}${isP?', period':pr?', predicted period':''}${sy?', symptoms logged':''}">${dt.getDate()}${sy?'<em class="sd"></em>':''}</button>`};
+  const cell=dt=>{const k=ymd(dt),isP=cIsP(g,k),pr=!isP&&pred.has(k),e=cEntry(g,k),sy=cSyms(g,k).length||(e&&e.n)||cMeds(g,k).length||cPain(g,k)!=null,fut=dt>T;
+    const pm=!isP&&!pr&&M.pms.has(k),ov=!isP&&M.ov.has(k),fe=!isP&&!ov&&M.fert.has(k);
+    return `<button data-cdd="${k}" data-g="${esc(g.id)}" class="${isP?'cp':''}${pr?' cpr':''}${pm?' cpms':''}${ov?' cov':''}${fe?' cfe':''}${k===ymd(T)?' t':''}" ${fut?'disabled':''} aria-label="${longDate(dt)}${isP?', period':pr?', predicted period':''}${pm?', PMS days':''}${ov?', ovulation'+(fut||(o&&o.src==='calc')?' estimate':''):''}${fe?', fertile window':''}${sy?', logged':''}">${dt.getDate()}${sy?'<em class="sd"></em>':''}${cLH(g,k)==='pos'?'<em class="lhp" aria-hidden="true">LH</em>':''}</button>`};
   const hist=I.cycles.slice().reverse().map(x=>`<div class="mrow cy" style="--f:${c}"><span>${shortDate(x.start)}</span><div class="bar"><i style="width:${Math.min(100,x.len/45*100)}%"></i></div><em>${x.len} days</em></div>`).join('');
-  const cur=I.last&&!I.onP?`<div class="mrow cy fut" style="--f:${c}"><span>${shortDate(I.last.start)}</span><div class="bar"><i style="width:${Math.min(100,(Math.round(((T<START?START:T)-I.last.start)/864e5)+1)/45*100)}%"></i></div><em>day ${Math.round(((T<START?START:T)-I.last.start)/864e5)+1} now</em></div>`:'';
+  const cur=I.last&&!I.onP?`<div class="mrow cy fut" style="--f:${c}"><span>${shortDate(I.last.start)}</span><div class="bar"><i style="width:${Math.min(100,(Math.round((today-I.last.start)/864e5)+1)/45*100)}%"></i></div><em>day ${Math.round((today-I.last.start)/864e5)+1} now</em></div>`:'';
   const pats=cSymPatterns(g,I).slice(0,8).map(x=>`<div class="witem"><div><b>${esc(x.s)}</b><span>${x.n} ${x.n===1?'time':'times'} · ${esc(x.when)}</span></div></div>`).join('');
+  const pm=cPainMeds(g,I);
+  let intim='';if(I.last){const ks=Object.keys(g.c||{}).filter(k=>validDay(k)&&parse(k)>=I.last.start&&parse(k)<=today&&SEXL[(cEntry(g,k)||{}).sx]);if(ks.length){const u=ks.filter(k=>cEntry(g,k).sx==='u').length;intim=`<p class="hint">Intimacy this cycle: ${ks.length} ${ks.length===1?'day':'days'}${u?` (${u} unprotected)`:''}.</p>`}}
   return `<button class="back" data-back>‹ Back</button>
   <div class="dh" style="--c:${c}"><h2>${esc(g.name)}</h2><p>${esc(targetTxt(g))}</p></div>${reminderLine(g)}
   <div class="tiles" style="--c:${c}">${tiles}</div>
   ${I.onP?'<p class="hint">* Next period estimate counts from the start of this one.</p>':''}
+  ${I.last?`<h3 class="sec">This cycle</h3>${cPhaseStrip(g,I)}<p class="hint" style="margin-top:6px"><b>${esc(cPhaseLine(g,I))}</b></p>${intim}`:''}
   ${monthGrid(g,cell)}
-  <p class="hint"><span class="lg cp"></span> Period &nbsp; <span class="lg cpr"></span> Predicted &nbsp; <span class="lg sdl"></span> Symptoms or note · Tap a day to log or change it.</p>
+  <p class="hint cleg"><span><span class="lg cp"></span> Period</span><span><span class="lg cpr"></span> Predicted</span>${cPms(g)?'<span><span class="lg cpms"></span> PMS days</span>':''}<span><span class="lg cov"></span> Ovulation</span>${cFert(g)?'<span><span class="lg cfe"></span> Fertile window</span>':''}<span><span class="lg sdl"></span> Logged</span></p>
+  <p class="hint">Tap a day to log flow, pain, medicines, symptoms and ovulation signs.</p>
+  ${cTempChart(g,I)}
+  <h3 class="sec">Pain and medicines</h3>${pm||'<p class="mute">Log a pain level or medicines on any day and averages show up here, such as pain by day of your period.</p>'}
   <h3 class="sec">Cycle lengths</h3>${hist||cur?`<div class="months">${cur}${hist}</div>`:'<p class="mute">Shows up once you have logged two periods.</p>'}
   <h3 class="sec">Common symptoms</h3>${pats||'<p class="mute">Log symptoms on any day and patterns will show up here, such as "usually day 1–2 of your period".</p>'}
-  <p class="hint" style="margin-top:18px">Predictions are estimates from your own history${I.fromHistory?'':' and the usual lengths you entered'}. They are not medical advice. Everything here stays on this phone and in your backups.</p>
+  <p class="hint" style="margin-top:18px">Predictions are estimates from your own history${I.fromHistory?'':' and the usual lengths you entered'}. Ovulation is estimated as ${cLut(g)} days before your next period unless a positive LH test or a temperature rise shows otherwise. Cycles vary, so these dates should not be relied on to prevent or plan a pregnancy. This is not medical advice. Everything stays on this phone and in your backups.</p>
   <p style="margin-top:18px"><button class="btn alt" data-edit="${esc(g.id)}">Edit tracker</button></p>`;
 }
 function viewDetail(){
@@ -1552,7 +1725,7 @@ function viewGoals(){
 
 function renderHead(){
   const e=elapsed();
-  $('#sub').textContent=T<START?`Starts in ${Math.round((START-T)/864e5)} days. Set your targets now.`:T>END?'The year is done. Here is how it went.':`Day ${e} of ${DAYS}`;
+  $('#sub').textContent=T<START?`2027 starts in ${Math.round((START-T)/864e5)} days. Set your goals now.`:T>END?'2027 is done. Here is how it went.':`2027 · Day ${e} of ${DAYS}`;
   if(!goals.length&&!J.wins.length){$('#score').innerHTML='';return}
   const chips=[];
   if(goals.length){
@@ -1572,10 +1745,11 @@ function render(soft){
   pending=false;
   if(ui.detail&&!find(ui.detail))ui.detail=null;
   renderHead();
-  $('#app').innerHTML=demoBar()+(ui.detail?viewDetail():ui.tab==='progress'?viewProgress():ui.tab==='home'?viewHome():ui.tab==='journal'?viewJournal():ui.tab==='rewards'?viewRewards():ui.tab==='goals'?viewGoals():viewToday());
+  document.body.classList.toggle('walking',!!(ui.walk&&ui.tab==='today'&&!ui.detail&&goals.length));
+  $('#app').innerHTML=demoBar()+(ui.detail?viewDetail():ui.walk&&ui.tab==='today'&&goals.length?viewWalk():ui.tab==='progress'?viewProgress():ui.tab==='home'?viewHome():ui.tab==='journal'?viewJournal():ui.tab==='rewards'?viewRewards():ui.tab==='goals'?viewGoals():viewToday());
   document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
-function go(tab){ui.tab=tab;ui.detail=null;ui.calDay=null;ui.sure=null;render();scrollTo(0,0)}
+function go(tab){ui.tab=tab;ui.detail=null;ui.walk=null;ui.calDay=null;ui.sure=null;render();scrollTo(0,0)}
 
 /* =====================================================================
    HOME: household planner (menu, chores, groceries, to-buy list)
@@ -1762,16 +1936,49 @@ async function gExport(kind){
   try{const file=new File([csv],nm,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Groceries'});return}}catch(e){if(e&&e.name==='AbortError')return}
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Spreadsheet saved');
 }
+/* ---------- grocery trends ---------- */
+const famOf=u=>UNORM[u]?UNORM[u][0]:(u||'');
+function itemFam(name){const c={};HM.log.filter(l=>wKey(l.name)===wKey(name)&&l.qty!==''&&l.qty!=null).forEach(l=>{const f=famOf(l.unit);c[f]=(c[f]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]??null}
+function famSum(entries,name,f,a,b){let s=0,n=0;for(const l of entries){if(wKey(l.name)!==wKey(name)||l.date<a||l.date>b)continue;n++;if(l.qty===''||l.qty==null||famOf(l.unit)!==f)continue;const nu=UNORM[l.unit];s+=num(l.qty)*(nu?nu[1]:1)}return{s,n}}
+const fq=(v,f)=>f==null?`${v}×`:f==='kg'&&v>0&&v<1?`${fmt2(v*1000)} g`:f==='L'&&v>0&&v<1?`${fmt2(v*1000)} ml`:`${fmt2(v)}${f?' '+f:''}`;
+function prevRange(r){if(r.p==='all')return null;const a=parse(r.a),b=parse(r.b),L=Math.round((b-a)/864e5)+1;
+  if(r.p==='tw'||r.p==='lw')return{a:ymd(addDays(a,-7)),b:ymd(addDays(b,-7)),L,txt:r.p==='tw'?'the same days last week':'the week before'};
+  if(r.p==='lm'||r.p==='tm'){const pa=new Date(a.getFullYear(),a.getMonth()-1,1),last=new Date(a.getFullYear(),a.getMonth(),0),pb=r.p==='lm'?last:new Date(pa.getFullYear(),pa.getMonth(),Math.min(b.getDate(),last.getDate()));
+    return{a:ymd(pa),b:ymd(pb),L,txt:r.p==='lm'?MONF[pa.getMonth()]:'the same days of '+MONF[pa.getMonth()]}}
+  return{a:ymd(addDays(a,-L)),b:ymd(addDays(a,-1)),L,txt:`the previous ${L} ${L===1?'day':'days'}`}}
+function chgTxt(cur,prev){if(!prev)return cur?'new':'';const p=Math.round((cur-prev)/prev*100);return p===0?'same as before':`${p>0?'▲':'▼'} ${Math.abs(p)}%`}
+function hTrend(name){
+  const f=itemFam(name),mode=ui.gtr||'w',N=12,buckets=[];
+  if(mode==='m'){for(let i=N-1;i>=0;i--){const a=new Date(T.getFullYear(),T.getMonth()-i,1),b=new Date(T.getFullYear(),T.getMonth()-i+1,0);buckets.push({a:ymd(a),b:ymd(b),lab:MON[a.getMonth()],sub:i===0?'this month':''})}}
+  else{const m=monOf(T);for(let i=N-1;i>=0;i--){const a=addDays(m,-7*i),b=addDays(a,6);buckets.push({a:ymd(a),b:ymd(b),lab:`${a.getDate()} ${MON[a.getMonth()]}`,sub:i===0?'this week':'',d:a.getDate(),mo:a.getMonth()})}}
+  const useCount=f==null;
+  buckets.forEach(k=>{const B=famSum(HM.log,name,f,k.a,k.b),W=famSum(HM.waste.filter(w=>w.type!=='cooked'),name,f,k.a,k.b);k.v=useCount?B.n:B.s;k.w=useCount?W.n:W.s;k.n=B.n});
+  const mx=Math.max(...buckets.map(k=>k.v),1e-9),tot=buckets.reduce((x,k)=>x+k.v,0),wtot=buckets.reduce((x,k)=>x+k.w,0);
+  const active=buckets.filter(k=>k.v>0).length,first=buckets.findIndex(k=>k.v>0),avg=first<0?0:tot/(N-first),cur=buckets[N-1],prev=buckets[N-2];
+  const bars=buckets.map((k,j)=>{const h=k.v/mx*100,wh=k.v?Math.min(100,k.w/k.v*100):0;
+    return `<div class="tb${k.sub?' now':''}" title="${esc(k.lab)}: ${esc(fq(k.v,useCount?null:f))}${k.w?' · wasted '+esc(fq(k.w,useCount?null:f)):''}"><em>${k.v?esc(fq(k.v,useCount?null:f).replace(/ (kg|L|g|ml|pcs|dozen|bunch|pack|box|bottle)$/,'')):''}</em><div class="tcol" style="height:${Math.max(k.v?6:0,h)}%">${k.w?`<i style="height:${wh}%"></i>`:''}</div><span>${k.d!=null?`${k.d}${(j===0||buckets[j-1].mo!==k.mo)?'<br>'+MON[k.mo]:''}`:esc(k.lab)}</span></div>`}).join('');
+  const purchases=HM.log.filter(l=>wKey(l.name)===wKey(name)).sort((a,b)=>a.date<b.date?1:-1).slice(0,30);
+  const per=mode==='m'?'month':'week';
+  return `<button class="back" data-gitem="">‹ All items</button>
+  <div class="dh"><h2 style="font-size:clamp(28px,7vw,40px)">${esc(name)}</h2><p>${useCount?'Counted by number of purchases (no quantities logged)':`Quantities in ${f||'units'}${HM.log.some(l=>wKey(l.name)===wKey(name)&&l.qty!==''&&famOf(l.unit)!==f)?', other units left out':''}`}</p></div>
+  <div class="seg"><button data-gtr="w" class="${mode==='w'?'on':''}">Weekly</button><button data-gtr="m" class="${mode==='m'?'on':''}">Monthly</button></div>
+  <div class="tiles" style="margin-bottom:14px;--c:var(--ok)">${tile(`This ${per} so far`,esc(fq(cur.v,useCount?null:f)),'big')}${tile(`Last ${per}`,esc(fq(prev.v,useCount?null:f)))}${tile(`Last ${per} vs ${per} before`,`<span style="font-size:20px">${esc(chgTxt(prev.v,buckets[N-3].v)||'–')}</span>`)}${tile(`Average per ${per}`,esc(fq(Math.round(avg*100)/100,useCount?null:f)))}${tile(`Total, last 12 ${per}s`,esc(fq(tot,useCount?null:f)))}${tile('Wasted',wtot?`${esc(fq(wtot,useCount?null:f))}<small class="wsm2" style="display:block;font-size:13px">${tot?Math.round(wtot/tot*100)+'% of bought':''}</small>`:'None')}</div>
+  <div class="tchart" role="img" aria-label="${esc(name)} bought per ${per}">${bars}</div>
+  <p class="hint"><span class="lg" style="background:var(--ok)"></span> Bought &nbsp; <span class="lg" style="background:var(--badf)"></span> Wasted (part of what was bought) · Bought in ${active} of the last 12 ${per}s</p>
+  <h3 class="sec">Purchases</h3>${purchases.map(l=>`<div class="witem"><div><b>${esc(qtyTxt(l)||'—')}</b><span>${dayName(l.date)}${l.src?' · from to-buy list':''}</span></div></div>`).join('')||'<p class="mute">None yet.</p>'}`;
+}
 function hGroc(){
+  if(ui.gitem)return nameList()+hTrend(ui.gitem);
   const{r,list}=gFiltered(),v=ui.gview||'date';
   const wl=HM.waste.filter(w=>w.date>=r.a&&w.date<=r.b&&(!ui.hgq||w.name.toLowerCase().includes(ui.hgq.toLowerCase())));
   const freq={};HM.log.forEach(l=>{const n=l.name.trim();freq[n]=freq[n]||{n,c:0,last:l};freq[n].c++;if(l.date>=freq[n].last.date)freq[n].last=l});
   const top=Object.values(freq).sort((a,b)=>b.c-a.c).slice(0,10);
   const per=[['tw','This week'],['lw','Last week'],['tm','This month'],['lm','Last month'],['all','All time'],['custom','Choose dates']];
   let body='';
-  if(v==='item'){const items=gByItem(list);
-    body=items.length?`<div class="gtbl"><div class="gth"><span>Item</span><span>Total</span><span>Times</span></div>${items.slice(0,300).map(e=>{const ww=wl.filter(w=>w.type!=='cooked'&&wKey(w.name)===wKey(e.name));const vs=ww.length?wVsBought(e.name,r):null;
-      return `<div class="gtr"><b>${esc(e.name)}</b><span>${esc(e.total||'—')}${vs?`<small class="wsm2">wasted ${esc(vs.wasted||ww.length+'×')}${vs.pct!=null?` · ${vs.pct}%`:''}</small>`:''}</span><span>${e.times}×<small>last ${shortDate(parse(e.last))}</small></span></div>`}).join('')}</div>`:''}
+  if(v==='item'){const items=gByItem(list),pr=prevRange(r);
+    body=items.length?`<p class="hint" style="margin:0 0 8px">Tap an item to see its weekly or monthly trend.${pr?` Changes compare with ${pr.txt} (${shortDate(parse(pr.a))} – ${shortDate(parse(pr.b))}).`:''}</p><div class="gtbl"><div class="gth"><span>Item</span><span>Total</span><span>Times</span></div>${items.slice(0,300).map(e=>{const ww=wl.filter(w=>w.type!=='cooked'&&wKey(w.name)===wKey(e.name));const vs=ww.length?wVsBought(e.name,r):null;
+      let ch='';if(pr){const f=itemFam(e.name),c=famSum(HM.log,e.name,f,r.a,r.b),o=famSum(HM.log,e.name,f,pr.a,pr.b);ch=f==null?chgTxt(c.n,o.n):chgTxt(c.s,o.s)}
+      return `<button class="gtr gtrb" data-gitem="${esc(e.name)}"><b>${esc(e.name)}${ch?`<small class="chg${ch.startsWith('▲')?' up':ch.startsWith('▼')?' dn':''}">${esc(ch)}</small>`:''}</b><span>${esc(e.total||'—')}${vs?`<small class="wsm2">wasted ${esc(vs.wasted||ww.length+'×')}${vs.pct!=null?` · ${vs.pct}%`:''}</small>`:''}</span><span>${e.times}×<small>last ${shortDate(parse(e.last))}</small></span></button>`}).join('')}</div>`:''}
   else{const dates=[...new Set(list.map(l=>l.date).concat(wl.map(w=>w.date)))].sort().reverse();
     for(const cur of dates.slice(0,200)){const it=list.filter(x=>x.date===cur),wd=wl.filter(x=>x.date===cur);
       body+=`<h4 class="wm">${cur===HT?'Today · ':''}${dayName(cur)}${it.length?` · ${it.length} ${it.length===1?'item':'items'}`:''}</h4>`;
@@ -1789,6 +1996,7 @@ function hGroc(){
   <div class="tiles t3" style="margin-bottom:12px">${tile('Items logged',list.length)}${tile('Different items',nItems)}${tile('Shopping days',days)}</div>
   <div class="seg"><button data-gview="date" class="${v==='date'?'on':''}">By date</button><button data-gview="item" class="${v==='item'?'on':''}">By item, with totals</button></div>
   <input type="search" id="hg-q" class="search" placeholder="Search, e.g. milk" value="${esc(ui.hgq||'')}" aria-label="Search">
+  ${(()=>{const q=(ui.hgq||'').trim().toLowerCase();if(!q)return'';const names=[...new Set(HM.log.map(l=>l.name.trim()))].filter(n=>n.toLowerCase().includes(q));return names.length&&names.length<=3?`<div class="chips" style="margin:8px 0 0">${names.map(n=>`<button class="chip on" data-gitem="${esc(n)}">See ${esc(n)} trend ›</button>`).join('')}</div>`:''})()}
   <div class="chips" style="margin:8px 0 12px"><button class="chip" data-gexp="copy">Copy as text</button><button class="chip" data-gexp="share">Share</button><button class="chip" data-gexp="csv">Save as spreadsheet</button></div>
   ${body||`<p class="mute" style="margin-top:8px">Nothing logged ${r.p==='all'?'yet':'in this period'}. Add what you buy above, or tick off groceries on your to-buy list.</p>`}`;
 }
@@ -1833,16 +2041,73 @@ function periodBar(r){const per=[['tw','This week'],['lw','Last week'],['tm','Th
   return `<div class="catbar scroll">${per.map(([k,l])=>`<button class="cchip${r.p===k?' on':''}" data-gper="${k}" style="--k:var(--ink)">${l}</button>`).join('')}</div>
   ${r.p==='custom'?`<div class="row2 gdates"><label>From<input type="date" id="g-from" max="${HT}" value="${r.a}"></label><label>To<input type="date" id="g-to" max="${HT}" value="${r.b}"></label></div>`:''}
   <p class="grng"><b>${esc(r.label)}</b> · ${rangeTxt(r)}</p>`}
-function hWaste(){
-  const wt=ui.wtype||'grocery',wf=ui.wf||{};const{r,list}=wFiltered(),v=ui.wview||'date';
-  const form=`${wNames(wt)}<div class="jform">
+function wForm(day){const wt=ui.wtype||'grocery',wf=ui.wf||{};
+  return `${wNames(wt)}<div class="jform">
   <div class="seg" style="margin:0"><button data-wtype="grocery" class="${wt==='grocery'?'on':''}">Grocery item</button><button data-wtype="cooked" class="${wt==='cooked'?'on':''}">Cooked food</button></div>
   <input type="text" id="w-name" list="wnames" maxlength="60" placeholder="${wt==='cooked'?'Which dish? e.g. Dal tadka':'What did you throw out? e.g. Spinach'}" autocomplete="off" value="${esc(wf.name||'')}">
   ${wt==='cooked'?`<div class="seg4" style="margin:0">${Object.entries(PORTIONS).map(([k,l])=>`<button data-wpor="${k}" class="${wf.portion===k?'on':''}">${l}</button>`).join('')}</div>`:''}
-  <div class="row3"><input type="number" id="w-qty" inputmode="decimal" min="0" step="any" placeholder="${wt==='cooked'?'Qty (optional)':'Qty'}" aria-label="Quantity" value="${esc(wf.qty||'')}"><select id="w-unit" aria-label="Unit">${unitOpts(wf.unit||(wt==='cooked'?'g':'pcs'))}</select><input type="date" id="w-date" max="${HT}" value="${wf.date||HT}" aria-label="Date"></div>
+  <div class="row3"><input type="number" id="w-qty" inputmode="decimal" min="0" step="any" placeholder="${wt==='cooked'?'Qty (optional)':'Qty'}" aria-label="Quantity" value="${esc(wf.qty||'')}"><select id="w-unit" aria-label="Unit">${unitOpts(wf.unit||(wt==='cooked'?'g':'pcs'))}</select>${day?`<input type="hidden" id="w-date" value="${day}">`:`<input type="date" id="w-date" max="${HT}" value="${wf.date||HT}" aria-label="Date">`}</div>
   <div class="lbl" style="margin:2px 0 0">Why? (optional)</div>
   <div class="chips" style="margin:0">${WREASONS.map(x=>`<button class="chip${wf.reason===x?' on':''}" data-wreason="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-  <button class="btn warn" data-wadd2>Log as wasted</button></div>`;
+  <button class="btn warn" data-wadd2>Log as wasted</button></div>`;}
+/* ---------- log my day: step through everything for one day ---------- */
+function walkTop(){const h=document.querySelector('.walkh');scrollTo(0,h?Math.max(0,h.getBoundingClientRect().top+scrollY-10):0)}
+function walkSteps(k){
+  const d=parse(k),out=sorted().filter(g=>phaseAt(g,d)==='live'&&!(g.kind==='once'&&g.doneOn&&g.doneOn<k)&&!(g.kind==='quit'&&d<qStart(g))).map(g=>({t:'g',id:g.id}));
+  if(choresOn(k).length)out.push({t:'chores'});
+  out.push({t:'groc'},{t:'waste'},{t:'end'});return out;
+}
+function walkVal(st,k){
+  if(st.t==='chores'){const cs=choresOn(k),dn=cs.filter(c=>c.done).length;return dn?`${dn} of ${cs.length} done`:''}
+  if(st.t==='groc'){const n=HM.log.filter(l=>l.date===k).length;return n?`${n} ${n===1?'item':'items'} logged`:''}
+  if(st.t==='waste'){const n=HM.waste.filter(w=>w.date===k).length;return n?`${n} wasted`:''}
+  const g=find(st.id);if(!g)return'';
+  if(g.kind==='measure')return hasM(g,k)?mPair(g,g.m[k],true):'';
+  if(g.kind==='cycle'){const e=cEntry(g,k);if(!cHas(g,k))return'';const pn=cPain(g,k),n=cSyms(g,k).length+cMeds(g,k).length;
+    return [e.p?'Period'+(e.f?' · '+FLOWS[e.f].toLowerCase()+' flow':''):'',pn!=null?`pain ${pn}/10`:'',n?`${n} more ${n===1?'thing':'things'} logged`:'',(!e.p&&pn==null&&!n)?'Logged':''].filter(Boolean).join(' · ')}
+  if(g.kind==='once')return g.doneOn?'Achieved '+shortDate(parse(g.doneOn)):stepsOf(g).length?`${stepsDone(g)} of ${stepsOf(g).length} steps done`:'';
+  if(g.kind==='quit')return isSlip(g,k)?'Slip logged':'Clean day';
+  const v=val(g,k);if(!(v>0))return'';
+  if(g.kind==='habit'){const pd=perDay(g);return pd>1?`${v} of ${pd}`:'Done'}
+  return amt(g,v);
+}
+function walkTitle(st){return st.t==='chores'?'Chores':st.t==='groc'?'Groceries bought':st.t==='waste'?'Anything thrown out?':st.t==='end'?'All done':(find(st.id)||{}).name||''}
+function viewWalk(){
+  const k=ui.sel,steps=walkSteps(k),n=steps.length;ui.walk.i=Math.max(0,Math.min(n-1,ui.walk.i||0));const i=ui.walk.i,st=steps[i],can=canLog(k),w=weekOf(parse(k));
+  const dots=steps.slice(0,-1).map((x,j)=>`<button class="wdot${j===i?' on':''}${walkVal(x,k)?' ok':''}" data-wstep="${j}" aria-label="Step ${j+1}: ${esc(walkTitle(x))}${walkVal(x,k)?', logged':''}"></button>`).join('');
+  let body='',lv=walkVal(st,k);
+  if(st.t==='g'){const g=find(st.id);
+    body=`<div class="list">${cardHtml(g,null,w,can)}</div>`;
+    if(g.kind==='quit')body+=`<p class="hint">Days count as clean unless you log a slip.</p>`;
+    if(g.kind==='cycle')body+=`<p class="hint">Tap "Log the day" for flow, pain, medicines, symptoms and ovulation signs.</p>`;
+  }else if(st.t==='chores'){const cs=choresOn(k);body=choresByPerson(k,'all')+`<div class="chips" style="margin-top:10px"><button class="chip" data-hadd="chore|${k}">+ Add a chore for this day</button></div>`;
+  }else if(st.t==='groc'){const it=HM.log.filter(l=>l.date===k);
+    const freq={};HM.log.forEach(l=>{const nm=l.name.trim();freq[nm]=freq[nm]||{n:nm,c:0,last:l};freq[nm].c++;if(l.date>=freq[nm].last.date)freq[nm].last=l});const top=Object.values(freq).sort((a,b)=>b.c-a.c).slice(0,8);
+    body=`${nameList()}${it.length?`<div class="list" style="margin-bottom:12px">${it.map(l=>`<div class="witem"><div><b>${esc(l.name)}</b><span>${esc(qtyTxt(l))||'—'}${l.src?' · from to-buy list':''}</span></div><button class="x" data-hgdel="${esc(l.id)}" aria-label="Delete">${ui.sure==='hg'+l.id?'Delete?':'×'}</button></div>`).join('')}</div>`:''}
+    <div class="jform"><input type="text" id="hg-name" list="hnames" maxlength="60" placeholder="What did you buy?" autocomplete="off">
+    <div class="row2"><input type="number" id="hg-qty" inputmode="decimal" min="0" step="any" placeholder="Qty" aria-label="Quantity"><select id="hg-unit" aria-label="Unit">${unitOpts(ui.hgunit||'kg')}</select></div><input type="hidden" id="hg-date" value="${k}">
+    <button class="btn" data-hgadd>Add to grocery log</button></div>
+    ${top.length?`<div class="lbl">Buy again</div><div class="chips" style="margin:4px 0 6px">${top.map(x=>`<button class="chip" data-hgagain="${esc(x.n)}">${esc(x.n)}${qtyTxt(x.last)?' · '+esc(qtyTxt(x.last)):''}</button>`).join('')}</div>`:''}
+    <p class="hint">Nothing bought? Just tap Next.</p>`;
+  }else if(st.t==='waste'){const wl=HM.waste.filter(x=>x.date===k);ui.wf=Object.assign(ui.wf||{},{date:k});
+    body=`${wl.length?`<div class="list" style="margin-bottom:12px">${wl.map(x=>`<div class="witem"><div><b>${esc(x.name)}</b><span>${x.type==='cooked'?'Cooked food':'Grocery'}${wAmt(x)?' · '+esc(wAmt(x)):''}${x.reason?' · '+esc(x.reason):''}</span></div><button class="x" data-wdel="${esc(x.id)}" aria-label="Delete">${ui.sure==='wd'+x.id?'Delete?':'×'}</button></div>`).join('')}</div>`:''}${wForm(k)}<p class="hint">Nothing wasted? Tap Next.</p>`;
+  }else{
+    const rows=steps.slice(0,-1).map((x,j)=>{const v=walkVal(x,k);return `<button class="wrow" data-wstep="${j}"><span class="wck${v?' ok':''}">${v?CHECK:''}</span><b>${esc(walkTitle(x))}</b><em>${esc(v||'Not logged')}</em></button>`}).join('');
+    const nd=steps.slice(0,-1).filter(x=>walkVal(x,k)).length;
+    body=`<p class="lede">${nd} of ${n-1} logged for ${ui.sel===ymd(T)?'today':longDate(parse(k))}. Tap any line to go back to it.</p><div class="list">${rows}</div>
+    <p style="margin-top:16px"><button class="btn" data-wx>Finish</button></p>`;
+  }
+  return `<div class="walkh"><button class="back" data-wx>‹ Close</button><span>${ui.sel===ymd(T)?'Today · ':''}${longDate(parse(k))}</span></div>
+  <div class="wdots">${dots}</div>
+  ${st.t!=='end'?`<p class="wstepn">Step ${i+1} of ${n-1}${lv?` · <span class="wlog">${CHECK} ${esc(lv)}</span>`:''}</p>`:''}
+  <h2 class="wtitle">${esc(walkTitle(st))}</h2>
+  ${!can&&st.t==='g'?`<p class="banner">Check-ins for this day aren't open.</p>`:''}
+  ${body}
+  ${st.t!=='end'?`<div class="wnav"><button class="btn alt" data-wprev ${i===0?'disabled':''}>‹ Back</button><button class="btn" data-wnext>${i===n-2?'Finish ›':lv?'Next ›':'Skip ›'}</button></div>`:''}`;
+}
+function hWaste(){
+  const wt=ui.wtype||'grocery',wf=ui.wf||{};const{r,list}=wFiltered(),v=ui.wview||'date';
+  const form=wForm();
   const n=list.length,ng=list.filter(w=>w.type!=='cooked').length,nc=n-ng;
   const rc={};list.forEach(w=>{const k=w.reason||'No reason given';rc[k]=(rc[k]||0)+1});
   const reasons=Object.entries(rc).sort((a,b)=>b[1]-a[1]);
@@ -1927,9 +2192,11 @@ function hEdit(id){const b=HM.buy.find(x=>x.id===id);if(!b)return;ui.he={id,name
 function hLog(name,qty,unit,date,src){HM.log.push({id:uid('gl'),date,name:name.slice(0,60),qty:qty===''||qty==null?'':num(qty),unit:qty===''||qty==null?'':unit,src:src||''})}
 function homeClick(d){
   if(wasteClick(d))return true;
-  if(d.htab){ui.htab=d.htab;ui.sure=null;render();scrollTo(0,0);return true}
+  if(d.htab){ui.htab=d.htab;ui.sure=null;ui.gitem=null;render();scrollTo(0,0);return true}
   if(d.gper){ui.gper=d.gper;render();return true}
   if(d.gview){ui.gview=d.gview;render();return true}
+  if(d.gitem!=null){ui.gitem=d.gitem||null;render();scrollTo(0,0);return true}
+  if(d.gtr){ui.gtr=d.gtr;render();return true}
   if(d.gexp){gExport(d.gexp);return true}
   if(d.hmenu){const[k,sl]=d.hmenu.split('|');openHPick('menu',k,sl);return true}
   if(d.hwk){const mon=ui.hweek?parse(ui.hweek):monOf(T);ui.hweek=ymd(addDays(mon,7*(+d.hwk)));render();return true}
@@ -1999,14 +2266,14 @@ function openForm(g,p){
     steps:(Array.isArray(b.steps)?b.steps:[]).map(s=>typeof s==='string'?s:s&&s.t).filter(Boolean).join('\n'),
     from,to,fromBucket:p&&p.fromBucket||null,cat:g?(g.cat||''):(b.c||PCAT[b.name]||(catf!=='all'&&catf!=='none'?catf:'')),
     vals:+b.vals===2?2:1,l1:(Array.isArray(b.labels)&&b.labels[0])||'High',l2:(Array.isArray(b.labels)&&b.labels[1])||'Low',
-    clen:b.cycleLen||28,plen:b.periodLen||5,g1:b.goal1!=null&&b.goal1!==''?b.goal1:'',g2:b.goal2!=null&&b.goal2!==''?b.goal2:'',logDays:b.logDays!=null?+b.logDays:7};
+    clen:b.cycleLen||28,plen:b.periodLen||5,lut:b.lut||14,pms:b.pms!=null&&b.pms!==''?b.pms:5,fert:b.fert===false?'0':'1',g1:b.goal1!=null&&b.goal1!==''?b.goal1:'',g2:b.goal2!=null&&b.goal2!==''?b.goal2:'',logDays:b.logDays!=null?+b.logDays:7};
   renderForm();
   setTimeout(()=>{const n=$('#f-name');if(n&&!n.value)n.focus()},40);
 }
 function readForm(){
   const f=ui.form;if(!f)return;
   const v=id=>{const e=$(id);return e?e.value:null};
-  const map={'#f-clen':'clen','#f-plen':'plen','#f-cat':'cat','#f-name':'name','#f-target':'target','#f-per':'per','#f-unit':'unit','#f-due':'due','#f-steps':'steps','#f-from':'from','#f-to':'to','#f-daily':'daily','#f-vals':'vals','#f-l1':'l1','#f-l2':'l2','#f-g1':'g1','#f-g2':'g2','#f-logdays':'logDays'};
+  const map={'#f-clen':'clen','#f-plen':'plen','#f-lut':'lut','#f-pms':'pms','#f-fert':'fert','#f-cat':'cat','#f-name':'name','#f-target':'target','#f-per':'per','#f-unit':'unit','#f-due':'due','#f-steps':'steps','#f-from':'from','#f-to':'to','#f-daily':'daily','#f-vals':'vals','#f-l1':'l1','#f-l2':'l2','#f-g1':'g1','#f-g2':'g2','#f-logdays':'logDays'};
   for(const [id,k] of Object.entries(map)){const x=v(id);if(x!=null)f[k]=x}
   f.vals=+f.vals===2?2:1;f.logDays=+f.logDays||0;
 }
@@ -2017,7 +2284,7 @@ function updPrev(){
   const P=formPeriod(f);
   if(!P.days){el.textContent='The end date needs to be on or after the start date.';return}
   const span=P.days===DAYS?'across 2027':`over ${P.days} days (${shortDate(P.a)}–${shortDate(P.b)})`;
-  if(f.kind==='cycle'){el.textContent='Log period days, flow and symptoms. The app predicts your next period from your own history, using these usual lengths until you have logged a few periods. Everything stays on this phone.';return}
+  if(f.kind==='cycle'){el.textContent='Log period days, flow, pain, medicines, symptoms and ovulation signs. The app shows your cycle phases, PMS days and estimated ovulation, and predicts your next period from your own history, using these usual lengths until you have logged a few periods. Everything stays on this phone.';return}
   if(f.kind==='measure'){const ld=+f.logDays;el.textContent=`You'll log ${mVals({vals:f.vals})===2?'two values each time':'a reading'}${ld?` ${ld===7?'every day':ld+' days a week'}`:' whenever you like'}, and see a chart ${span}.${f.g1!==''||f.g2!==''?' Progress is measured from your first reading toward your target.':''}`;return}
   const t=parseFloat(f.target);
   if(!(t>0)){el.textContent='';return}
@@ -2031,7 +2298,7 @@ function updPrev(){
 function renderForm(){
   const f=ui.form,m=$('#modal');
   if(!f){m.innerHTML='';return}
-  const K=[['habit','Tick off days'],['amount','Add up a number'],['once','One-time goal'],['quit','Break a habit'],['measure','Track a measurement'],['cycle','Period tracker']];
+  const K=[['habit','Tick off days'],['amount','Add up a number'],['once','One-time goal'],['quit','Break a habit'],['measure','Track a measurement'],['cycle','Menstrual health']];
   const P=formPeriod(f),whole=P.days===DAYS;
   const dates=(l1,l2)=>`<div class="row2"><label>${l1}<input type="date" id="f-from" min="2027-01-01" max="2027-12-31" value="${esc(f.from)}"></label><label>${l2}<input type="date" id="f-to" min="2027-01-01" max="2027-12-31" value="${esc(f.to)}"></label></div>`;
   let fields='';
@@ -2039,7 +2306,10 @@ function renderForm(){
   else if(f.kind==='amount')fields=`<div class="row2"><label>${whole?'Target for 2027':'Target in total'}<input type="number" id="f-target" inputmode="decimal" min="0" step="any" value="${esc(f.target)}"></label><label>Unit<input type="text" id="f-unit" maxlength="12" value="${esc(f.unit)}" placeholder="km, books, $" autocomplete="off"></label></div>${dates('Runs from','Until')}`;
   else if(f.kind==='once')fields=`<label>Target date (optional)<input type="date" id="f-due" min="2027-01-01" max="2027-12-31" value="${esc(f.due)}"></label><label>Steps (optional, one per line)<textarea id="f-steps" rows="4" placeholder="Sign up for a race&#10;Run 10 km&#10;Race day">${esc(f.steps)}</textarea></label>`;
   else if(f.kind==='quit')fields=`<label>Aim: days in a row<input type="number" id="f-target" inputmode="numeric" min="1" max="365" step="1" value="${esc(f.target)}"></label>${dates('Starting from','Until')}`;
-  else if(f.kind==='cycle')fields=`<div class="row2"><label>Usual cycle length (days)<input type="number" id="f-clen" inputmode="numeric" min="15" max="60" step="1" value="${esc(f.clen)}"></label><label>Usual period length (days)<input type="number" id="f-plen" inputmode="numeric" min="1" max="14" step="1" value="${esc(f.plen)}"></label></div>`;
+  else if(f.kind==='cycle')fields=`<div class="row2 rb"><label>Usual cycle length (days)<input type="number" id="f-clen" inputmode="numeric" min="15" max="60" step="1" value="${esc(f.clen)}"></label><label>Usual period length (days)<input type="number" id="f-plen" inputmode="numeric" min="1" max="14" step="1" value="${esc(f.plen)}"></label></div>
+    <div class="row2 rb"><label>PMS days before a period<input type="number" id="f-pms" inputmode="numeric" min="0" max="10" step="1" value="${esc(f.pms)}"></label><label>Days from ovulation to period<input type="number" id="f-lut" inputmode="numeric" min="9" max="18" step="1" value="${esc(f.lut)}"></label></div>
+    <label>Fertile window on the calendar<select id="f-fert"><option value="1" ${f.fert!=='0'?'selected':''}>Show (about 6 days around ovulation)</option><option value="0" ${f.fert==='0'?'selected':''}>Don't show</option></select></label>
+    <p class="hint" style="margin-top:-4px">Most people ovulate about 14 days before their period. Change it only if your doctor or your own tests say otherwise. Set PMS days to 0 to hide them.</p>`;
   else fields=`<div class="row2"><label>Unit<input type="text" id="f-unit" maxlength="12" value="${esc(f.unit)}" placeholder="kg, mmHg, bpm" autocomplete="off"></label><label>Each reading has<select id="f-vals"><option value="1" ${f.vals===1?'selected':''}>One value</option><option value="2" ${f.vals===2?'selected':''}>Two values</option></select></label></div>
     ${f.vals===2?`<div class="row2"><label>First value<input type="text" id="f-l1" maxlength="16" value="${esc(f.l1)}" placeholder="High"></label><label>Second value<input type="text" id="f-l2" maxlength="16" value="${esc(f.l2)}" placeholder="Low"></label></div>`:''}
     <div class="row2"><label>${f.vals===2?'Target '+esc(f.l1||'first'):'Target'} (optional)<input type="number" id="f-g1" inputmode="decimal" step="any" value="${esc(f.g1)}" placeholder="e.g. ${f.vals===2?'120':'75'}"></label>${f.vals===2?`<label>Target ${esc(f.l2||'second')} (optional)<input type="number" id="f-g2" inputmode="decimal" step="any" value="${esc(f.g2)}" placeholder="e.g. 80"></label>`:'<span></span>'}</div>
@@ -2047,7 +2317,7 @@ function renderForm(){
     ${dates('Track from','Until')}`;
   m.innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="f-h">
   <h2 id="f-h">${f.id?'Edit resolution':'New resolution'}</h2>
-  <label>${f.kind==='measure'||f.kind==='cycle'?'What are you tracking?':'Resolution'}<input type="text" id="f-name" maxlength="60" value="${esc(f.name)}" placeholder="${f.kind==='once'?'Run a half marathon':f.kind==='quit'?'Quit smoking':f.kind==='measure'?'Weight':f.kind==='cycle'?'Period tracker':'Exercise'}" autocomplete="off"></label>
+  <label>${f.kind==='measure'||f.kind==='cycle'?'What are you tracking?':'Resolution'}<input type="text" id="f-name" maxlength="60" value="${esc(f.name)}" placeholder="${f.kind==='once'?'Run a half marathon':f.kind==='quit'?'Quit smoking':f.kind==='measure'?'Weight':f.kind==='cycle'?'Menstrual health':'Exercise'}" autocomplete="off"></label>
   <label>Category<select id="f-cat"><option value="">No category</option>${S.cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
   <div class="lbl">What kind of goal?</div>
   <div class="seg seg2x2 kinds">${K.map(([k,l])=>`<button data-kind="${k}" class="${f.kind===k?'on':''}">${l}</button>`).join('')}</div>
@@ -2091,7 +2361,10 @@ function saveForm(){
     const cl=Math.round(parseFloat(f.clen)),pl=Math.round(parseFloat(f.plen));
     if(!(cl>=15&&cl<=60)){err.textContent='Usual cycle length should be between 15 and 60 days.';return}
     if(!(pl>=1&&pl<=14)){err.textContent='Usual period length should be between 1 and 14 days.';return}
-    Object.assign(data,{target:0,per:null,unit:'',cycleLen:cl,periodLen:pl,from:'2027-01-01',to:'2027-12-31'});
+    const lu=Math.round(parseFloat(f.lut)),pm=f.pms===''||f.pms==null?5:Math.round(parseFloat(f.pms));
+    if(!(lu>=9&&lu<=18)){err.textContent='Days from ovulation to period should be between 9 and 18 (usually 14).';return}
+    if(!(pm>=0&&pm<=10)){err.textContent='PMS days should be between 0 and 10.';return}
+    Object.assign(data,{target:0,per:null,unit:'',cycleLen:cl,periodLen:pl,lut:lu,pms:pm,fert:f.fert!=='0',from:'2027-01-01',to:'2027-12-31'});
   }else{
     const g1=f.g1===''||f.g1==null?'':parseFloat(f.g1),g2=f.vals===2&&f.g2!==''&&f.g2!=null?parseFloat(f.g2):'';
     if((g1!==''&&!Number.isFinite(g1))||(g2!==''&&!Number.isFinite(g2))){err.textContent='Targets need to be numbers, or left empty.';return}
@@ -2145,6 +2418,10 @@ function openReflect(m){ui.tab='journal';ui.detail=null;ui.jtab='reflect';ui.ref
 
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if('walk' in d){ui.walk={i:0};ui.sure=null;render();walkTop();return}
+  if(ui.walk&&('wnext' in d||'wprev' in d||d.wstep!=null||'wx' in d)){const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&a.tagName==='INPUT')a.blur();
+    if('wx' in d){ui.walk=null;render();scrollTo(0,0);return}
+    ui.walk.i=d.wstep!=null?+d.wstep:ui.walk.i+('wnext' in d?1:-1);ui.sure=null;ui.wf={};render();walkTop();return}
   if(homeClick(d))return;
   let resure=false;if(ui.sure&&d.wdel!==ui.sure&&d.bdel!==ui.sure&&('m'+d.mdel)!==ui.sure&&('c'+d.cdel)!==ui.sure){ui.sure=null;resure=true}
   if(d.sel){ui.sel=d.sel;render()}
@@ -2221,6 +2498,7 @@ $('#app').addEventListener('click',e=>{
   else if(resure)render();
 });
 function addReward(){const i=$('#r-new');const v=i&&i.value.trim();if(!v)return;if(S.rewards.length>=30){note('That is plenty of ideas! Remove one to add another.');return}S.rewards.push(v);saveS();render();const n=$('#r-new');if(n)n.focus()}
+$('#app').addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('[data-wnext],[data-wprev],[data-wstep],[data-wx]');const a=document.activeElement;if(b&&a&&a.tagName==='INPUT'&&a.closest('#app'))e.preventDefault()});
 $('#app').addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.mv){const [gid,ix]=t.dataset.mv.split('|');const g=find(gid);if(g&&canLogG(g,ui.sel)){
@@ -2252,11 +2530,17 @@ $('#modal').addEventListener('click',e=>{
   if(e.target.classList.contains('ov')){closeForm();pendingRestore=null;ui.rform=null;renderRForm();ui.remf=null;renderRemForm();ui.cf=null;renderCForm();ui.hp=null;ui.he=null;$('#modal').innerHTML='';return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(homeModal(d))return;
-  if(ui.cf){const f=ui.cf,nt=$('#cf-note');if(nt)f.n=nt.value;
+  if(ui.cf){const f=ui.cf;cfRead();
     if(d.cfp!=null){f.p=d.cfp==='1';if(f.p&&!f.f)f.f='m';renderCForm()}
     else if(d.cff){f.f=d.cff;renderCForm()}
     else if(d.cfs!=null){f.s=f.s.includes(d.cfs)?f.s.filter(x=>x!==d.cfs):f.s.concat(d.cfs);renderCForm()}
     else if('cfadd' in d){const i=$('#cf-new'),v=i&&i.value.trim();if(v){const g=find(f.gid);const x=Array.isArray(g.symx)?g.symx.slice():[];if(!cAll(g).some(y=>y.toLowerCase()===v.toLowerCase())&&x.length<20){x.push(v.slice(0,24));g.symx=x;cache()}const nm=cAll(g).find(y=>y.toLowerCase()===v.toLowerCase())||v;if(!f.s.includes(nm))f.s.push(nm);renderCForm()}}
+    else if(d.cfpain!=null){const n=+d.cfpain;f.pain=f.pain===n?null:n;renderCForm()}
+    else if(d.cfm!=null){f.m=f.m.includes(d.cfm)?f.m.filter(x=>x!==d.cfm):f.m.concat(d.cfm);renderCForm()}
+    else if('cfmadd' in d){const i=$('#cf-mnew'),v=i&&i.value.trim();if(v){const g=find(f.gid);const x=Array.isArray(g.medx)?g.medx.slice():[];if(!mAll(g).some(y=>y.toLowerCase()===v.toLowerCase())&&x.length<20){x.push(v.slice(0,30));g.medx=x;cache()}const nm=mAll(g).find(y=>y.toLowerCase()===v.toLowerCase())||v;if(!f.m.includes(nm))f.m.push(nm);renderCForm()}}
+    else if(d.cfmu!=null){f.mu=f.mu===d.cfmu?'':d.cfmu;renderCForm()}
+    else if(d.cflh!=null){f.lh=d.cflh;renderCForm()}
+    else if(d.cfsx!=null){f.sx=d.cfsx;renderCForm()}
     else if('cfsave' in d)saveCForm(false);
     else if('cfclear' in d)saveCForm(true);
     else if('cfcancel' in d){ui.cf=null;renderCForm()}
@@ -2293,18 +2577,18 @@ $('#modal').addEventListener('click',e=>{
 });
 $('#modal').addEventListener('change',e=>{if(ui.form&&(e.target.id==='f-vals'||e.target.id==='f-from'||e.target.id==='f-to')){readForm();renderForm()}});
 $('#modal').addEventListener('input',e=>{if(ui.rform){if(e.target.id==='rf-text'){ui.rform.text=e.target.value;document.querySelectorAll('[data-rfidea]').forEach(c=>c.classList.toggle('on',c.dataset.rfidea===e.target.value));const r=$('#rf-err');if(r)r.textContent=''}return}if(!ui.form)return;readForm();updPrev();const r=$('#f-err');if(r)r.textContent=''});
-$('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hp-new'){e.preventDefault();const b=document.querySelector('[data-hpnew]');if(b)b.click();return}if(e.key==='Enter'&&(e.target.id==='hp-cnew'||e.target.id==='he-name'||e.target.id==='he-qty')){e.preventDefault();return}if(e.key==='Enter'&&e.target.id==='cf-new'){e.preventDefault();const b=document.querySelector('[data-cfadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(ui.rform)saveRForm();else if(ui.form)saveForm()}});
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hp-new'){e.preventDefault();const b=document.querySelector('[data-hpnew]');if(b)b.click();return}if(e.key==='Enter'&&(e.target.id==='hp-cnew'||e.target.id==='he-name'||e.target.id==='he-qty')){e.preventDefault();return}if(e.key==='Enter'&&e.target.id==='cf-new'){e.preventDefault();const b=document.querySelector('[data-cfadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='cf-mnew'){e.preventDefault();const b=document.querySelector('[data-cfmadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='cf-temp'){e.preventDefault();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(ui.rform)saveRForm();else if(ui.form)saveForm()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.hp||ui.he){ui.hp=null;ui.he=null;$('#modal').innerHTML=''}else if(ui.cf){ui.cf=null;renderCForm()}else if(ui.remf){ui.remf=null;renderRemForm()}else if(ui.rform){ui.rform=null;renderRForm()}else if(ui.form)closeForm();else if(pendingRestore){pendingRestore=null;$('#modal').innerHTML=''}}});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
 
 /* ---------- backup ---------- */
 async function exportBackup(){
   const data=JSON.stringify({app:'resolutions-2027',version:4,saved:new Date().toISOString(),goals,settings:S,journal:J,home:HM},null,1);
-  const name=`resolutions-2027-backup-${ymd(new Date())}.json`;
+  const name=`life-app-backup-${ymd(new Date())}.json`;
   let done=false;
   try{
     const file=new File([data],name,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'2027 resolutions backup'});done=true}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'The Life App backup'});done=true}
   }catch(e){if(e&&e.name==='AbortError')return}
   if(!done){
     const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
@@ -2349,5 +2633,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 render();
 checkNew();
 }
+
 </script>
 </body></html>
