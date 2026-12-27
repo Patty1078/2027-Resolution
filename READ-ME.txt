@@ -1,4 +1,4 @@
-#AluPatty LIFE APP - version 19 (waking temperature removed)
+#AluPatty LIFE APP - version 20 (progress photos)
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
@@ -7,7 +7,12 @@ UPLOAD
    leave out this READ-ME) > Commit changes.
 3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
 
-WHAT'S NEW IN 19
-- Menstrual health: the waking temperature field and its chart are gone.
-  Ovulation now comes from a positive LH test if you log one, otherwise
-  from your cycle length.
+WHAT'S NEW IN 20 - PROGRESS PHOTOS
+- Turn it on per goal: open the goal > Edit > Progress photos > On.
+- The check-in card then has "Add a photo" (take one or pick from your
+  library). Up to 6 a day. It's also there in "Log my day, one by one".
+- On the goal's page: a Progress photos section with dates and that day's
+  value (e.g. 79.2 kg), a camera mark on calendar days with a photo,
+  a full-screen viewer (older/newer, delete) and "Compare first and latest".
+- Photos stay on this phone. Backups now include them, so the backup file
+  will be bigger. Save a backup before deleting the home-screen icon.
