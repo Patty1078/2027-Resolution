@@ -1,4 +1,4 @@
-#AluPatty LIFE APP - version 21 (Travel category + category icons)
+#AluPatty LIFE APP - version 22 (collapsible sections)
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
@@ -6,15 +6,14 @@ UPLOAD
    (index.html, sw.js, manifest.webmanifest and the 4 icon .png files;
    leave out this READ-ME) > Commit changes.
 3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
+No backup needed for this update.
 
-WHAT'S NEW IN 21
-- New Travel category (added for you automatically), plus travel ideas:
-  Plan a trip, Weekend getaways, Visit places I have never been.
-- Every category has a small icon: on the category totals (Progress tab),
-  the coloured section headers and the filter chips.
-- Change an icon: Goals tab > Categories > tap the icon on a category >
-  pick from 17 icons. New categories get a matching icon automatically
-  where the name makes it obvious (e.g. Fitness, Kids, Reading).
-- Goals with only a few a year (e.g. 6 places) now say
-  "Aim: about 1 every 2 months" instead of "0 of 0.1 this week".
-- Demo has two travel goals.
+WHAT'S NEW IN 22
+- Setup sections fold away: tap a heading to open or close it.
+  Goals tab: Ideas, Categories, Daily check-in reminder, See it in action, Backup
+  Rewards tab: Badges, Rewards claimed, Reward ideas
+  Home tab: Your options (menu), Weekly routine, Chore options and people,
+            Categories (to-buy)
+  Journal > Bucket list: Ideas, Done
+- Most start closed; Backup and Badges start open. The app remembers
+  what you open or close.

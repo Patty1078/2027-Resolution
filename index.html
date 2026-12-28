@@ -420,6 +420,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .phlg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px}.phlg .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .tchart2{background:var(--card);border-radius:16px;padding:10px;color:var(--ink)}.tchart2 svg{width:100%;height:auto;display:block}
 .mrow.pn2{grid-template-columns:50px minmax(0,1fr) 48px}.mrow.pn2 span{white-space:nowrap}
+.secf .cath.plain{border-bottom:1px solid var(--line);border-radius:0;margin:14px 0 6px}.secf+.secf .cath.plain,.secb+.secf .cath.plain{margin-top:6px}
 .walking .score{display:none}.walking .brand h1{font-size:30px}.walking .brand h1 span{display:inline;font-size:1em}.walking .top .wrap{padding-bottom:12px}
 .walkb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:22px;font-weight:700}
 .walkb>span{width:34px;height:34px;border-radius:50%;background:var(--field);color:#1c1b19;display:grid;place-items:center;flex:none}.walkb>span svg{width:18px;height:18px}
@@ -988,7 +989,10 @@ const CATX=['#d63384','#5b8c00','#c2410c','#0e7490','#7c3aed','#b45309'];
 const catColor=c=>!c?'#8a857e':CATCOL[c.id]||CATX[Math.max(0,S.cats.indexOf(c))%CATX.length];
 let fold={};try{fold=JSON.parse(localStorage.getItem((DEMO?'res2027:demo':'res2027:v1')+':fold')||'{}')||{}}catch(e){}
 const saveFold=()=>{try{localStorage.setItem(LS+':fold',JSON.stringify(fold))}catch(e){}};
-const foldHead=(key,title,count,sum,col,big,ic)=>`<button class="cath${big?'':' plain'}${fold[key]?' shut':''}" data-fold="${esc(key)}" aria-expanded="${!fold[key]}" style="--k:${col}">${ic||''}<b>${esc(title)}</b>${count!=null?`<span class="cn">${count}</span>`:''}${sum?`<span class="cs">${esc(sum)}</span>`:''}<i aria-hidden="true">⌄</i></button>`;
+const foldHead=(key,title,count,sum,col,big,ic)=>`<button class="cath${big?'':' plain'}${shut(key)?' shut':''}" data-fold="${esc(key)}" aria-expanded="${!shut(key)}" style="--k:${col}">${ic||''}<b>${esc(title)}</b>${count!=null?`<span class="cn">${count}</span>`:''}${sum?`<span class="cs">${esc(sum)}</span>`:''}<i aria-hidden="true">⌄</i></button>`;
+const shut=k=>window.__allOpen?false:fold[k]===undefined?!!FOLD_DEF[k]:!!fold[k];
+const FOLD_DEF={'goals|cats':1,'goals|rem':1,'goals|demo':1,'rw|claimed':1,'rw|ideas':1,'j|bideas':1,'h|opts':1,'h|routine':1,'h|chopts':1,'h|bcats':1};
+const secFold=(key,title,count,sum,body)=>`<div class="secf">${foldHead(key,title,count,sum||'','var(--ink)',false)}</div>${shut(key)?'':`<div class="secb">${body}</div>`}`;
 const groupHtml=(list,fn,tab,sumFn)=>{if(catf!=='all'||!catsUsed().length)return list.map(fn).join('');
   return catGroups(list).map(({c,it})=>{const key=tab+'|'+(c?c.id:'none');return foldHead(key,c?c.name:'No category',it.length,sumFn?sumFn(it):'',catColor(c),true,catIcon(c,'ci chi'))+(fold[key]?'':`<div class="cgrp">${it.map(fn).join('')}</div>`)}).join('')};
 const doneToday=(g,k)=>g.kind==='habit'?dayDone(g,k):g.kind==='amount'?val(g,k)>0:g.kind==='measure'?hasM(g,k):null;
@@ -1771,8 +1775,8 @@ function viewBucket(){
   const ideas=BUCKET_IDEAS.filter(i=>!have.has(i.toLowerCase())).map(i=>`<button class="chip" data-bsug="${esc(i)}">${esc(i)}</button>`).join('');
   return `<p class="lede">Dreams and aspirations, with no deadline. Tick one off when it happens, or turn it into a 2027 goal to plan it.</p>${add}
   ${oh||'<p class="mute">Your bucket list is empty.</p>'}
-  ${ideas?`<h3 class="sec">Ideas</h3><div class="chips">${ideas}</div>`:''}
-  ${dh?`<h3 class="sec">Done · ${done.length}</h3>${dh}`:''}`;
+  ${ideas?secFold('j|bideas','Ideas',null,'',`<div class="chips">${ideas}</div>`):''}
+  ${dh?secFold('j|bdone','Done',done.length,'',dh):''}`;
 }
 function viewReflect(){
   const open=m=>T>=START&&(T>END||m<=T.getMonth());
@@ -1808,12 +1812,12 @@ function viewRewards(){
   return `${hero}
   <h3 class="sec">Rewards by goal</h3><div class="list">${goalRows}${bonus}</div>
   ${rows?`<h3 class="sec">This week</h3><div class="list">${rows}</div>`:''}
-  <h3 class="sec">Badges · ${got} of ${bs.length}</h3><div class="badges">${bh}</div>
-  ${hist?`<h3 class="sec">Rewards claimed</h3><div class="hist">${hist}</div>`:''}
-  <h3 class="sec">Reward ideas</h3>
+  ${secFold('rw|badges','Badges',null,`${got} of ${bs.length}`,`<div class="badges">${bh}</div>`)}
+  ${hist?secFold('rw|claimed','Rewards claimed',null,'',`<div class="hist">${hist}</div>`):''}
+  ${secFold('rw|ideas','Reward ideas',S.rewards.length,'',`
   <p class="lede" style="margin-bottom:8px">These appear as quick picks when you set a goal's reward. Add your own favourites.</p>
   <div class="chips">${ideas||'<span class="mute">No ideas yet.</span>'}</div>
-  <div class="radd"><input type="text" id="r-new" maxlength="40" placeholder="Add a reward idea, e.g. Spa day" autocomplete="off"><button class="btn" data-radd>Add</button></div>`;
+  <div class="radd"><input type="text" id="r-new" maxlength="40" placeholder="Add a reward idea, e.g. Spa day" autocomplete="off"><button class="btn" data-radd>Add</button></div>`)}`;
 }
 
 /* ---------- reward sheet ---------- */
@@ -1871,17 +1875,17 @@ function viewGoals(){
   return `<div class="ghead"><h2>Goals and targets</h2><button class="btn" data-new>Add</button></div>
   ${catBar()}
   ${goals.length?`<div class="list">${rows||'<p class="mute">No goals in this category.</p>'}</div>`:`<p class="lede">No resolutions yet. Add one, or pick an idea below.</p>`}
-  ${chips?`<h3 class="sec">Ideas</h3>${chips}`:''}
-  <h3 class="sec">Categories</h3>
+  ${chips?(FOLD_DEF['goals|ideas']=goals.length>0,secFold('goals|ideas','Ideas',null,'',chips)):''}
+  ${secFold('goals|cats','Categories',S.cats.length,'',`
   <p class="lede" style="margin-bottom:8px">Group your goals, for example health and career, and filter by them on every tab. Pick a goal's category when you add or edit it.</p>
   <div class="chips">${cm}</div>
   ${(()=>{const pc=S.cats.find(c=>c.id===ui.cpick);if(!pc)return'<p class="hint" style="margin-top:-2px">Tap an icon to change it.</p>';const cur=catIconKey(pc);return `<div class="icpick" style="--k:${catColor(pc)}"><p class="lbl">Icon for ${esc(pc.name)}</p><div>${Object.keys(CI).map(k=>`<button class="${k===cur?'on':''}" data-cicon="${esc(pc.id)}|${k}" aria-label="${CI_NAMES[k]}" aria-pressed="${k===cur}">${icSvg(k)}<span>${CI_NAMES[k]}</span></button>`).join('')}</div></div>`})()}
-  <div class="radd"><input type="text" id="c-new" maxlength="24" placeholder="Add a category, e.g. Fitness" autocomplete="off"><button class="btn" data-cadd>Add</button></div>
-  ${DEMO?'':`<h3 class="sec">Daily check-in reminder</h3><p class="lede" style="margin-bottom:10px">One reminder a day to open the app and check in on everything.${S.rem&&S.rem.time?` Set for <b>${esc(remTxt(S.rem))}</b>.`:''}</p><div class="chips"><button class="btn alt" data-remset="app">${S.rem&&S.rem.time?'Change reminder':'Set a reminder'}</button></div>`}
-  ${DEMO?'':`<h3 class="sec">See it in action</h3><p class="lede" style="margin-bottom:10px">Try the app with sample data, as if it's June 2027 and you're halfway through the year. Your own goals stay untouched.</p><div class="chips"><button class="btn alt" data-demo>Open the demo</button></div>`}
-  ${DEMO?'':`<h3 class="sec">Backup</h3>
+  <div class="radd"><input type="text" id="c-new" maxlength="24" placeholder="Add a category, e.g. Fitness" autocomplete="off"><button class="btn" data-cadd>Add</button></div>`)}
+  ${DEMO?'':secFold('goals|rem','Daily check-in reminder',null,S.rem&&S.rem.time?esc(remTxt(S.rem)):'Off',`<p class="lede" style="margin-bottom:10px">One reminder a day to open the app and check in on everything.${S.rem&&S.rem.time?` Set for <b>${esc(remTxt(S.rem))}</b>.`:''}</p><div class="chips"><button class="btn alt" data-remset="app">${S.rem&&S.rem.time?'Change reminder':'Set a reminder'}</button></div>`)}
+  ${DEMO?'':secFold('goals|demo','See it in action',null,'',`<p class="lede" style="margin-bottom:10px">Try the app with sample data, as if it's June 2027 and you're halfway through the year. Your own goals stay untouched.</p><div class="chips"><button class="btn alt" data-demo>Open the demo</button></div>`)}
+  ${DEMO?'':secFold('goals|backup','Backup',null,'',`
   <p class="lede" style="margin-bottom:10px">Everything (goals, journal, rewards and the household planner) is saved on this device only. Save a backup now and then (to Files or iCloud Drive) so a lost or reset phone doesn't lose your year. ${lastBackupTxt()}</p>
-  <div class="chips"><button class="btn" data-export>Save a backup</button><button class="btn alt" data-import>Restore from backup</button></div>`}
+  <div class="chips"><button class="btn" data-export>Save a backup</button><button class="btn alt" data-import>Restore from backup</button></div>`)}
   ${standalone||DEMO?'':`<p class="tip"><strong>Install it:</strong> in Safari, tap the ⋯ button, then Share, then Add to Home Screen, and always open it from that icon. The icon keeps its own data, separate from Safari tabs.</p>`}`;
 }
 
@@ -2008,8 +2012,8 @@ function hMenu(){
   return `<div class="mhead"><button data-hwk="-1" aria-label="Previous week">‹</button><h4>${lbl}<small>${shortDate(mon)} – ${shortDate(addDays(mon,6))}</small></h4><button data-hwk="1" aria-label="Next week">›</button></div>
   <div class="chips" style="margin:0 0 12px"><button class="chip" data-hcopy="menu">Copy last week's menu</button><button class="chip" data-hclear="menu">${ui.sure==='hclrmenu'?'Tap again to clear':'Clear this week'}</button></div>
   <div class="list">${days.map(k=>menuCard(k,false)).join('')}</div>
-  <h3 class="sec">Your options</h3><p class="lede" style="margin-bottom:8px">Dishes you pick from. Add new ones when choosing a meal, or here.</p>
-  ${HM.slots.map(sl=>`<div class="pgroup"><div class="lbl">${sl}</div><div class="chips" style="margin-top:4px">${HM.opts[sl].map((o,i)=>`<span class="ridea">${esc(o)}<button data-hodel="${sl}|${i}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</div></div>`).join('')}`;
+  ${secFold('h|opts','Your options',null,'',`<p class="lede" style="margin-bottom:8px">Dishes you pick from. Add new ones when choosing a meal, or here.</p>
+  ${HM.slots.map(sl=>`<div class="pgroup"><div class="lbl">${sl}</div><div class="chips" style="margin-top:4px">${HM.opts[sl].map((o,i)=>`<span class="ridea">${esc(o)}<button data-hodel="${sl}|${i}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</div></div>`).join('')}`)}`;
 }
 function hChores(){
   const k=ui.hday||HT,mon=monOf(parse(k));let days='';
@@ -2026,13 +2030,13 @@ function hChores(){
   ${choresByPerson(k,pf)}
   <div class="chips" style="margin-top:10px"><button class="btn sm" data-hadd="chore|${k}">+ Add a chore</button><button class="chip" data-hcopyday="${k}">Copy last ${WDF[parse(k).getDay()]}'s extras</button></div>
   ${stats.length?`<h3 class="sec">This week</h3><div class="months">${stats.map(x=>`<div class="mrow pw" style="--f:${pCol(x.p)}"><span>${esc(x.p)}</span><div class="bar"><i style="width:${Math.round(x.d/x.t*100)}%"></i></div><em>${x.d} of ${x.t}</em></div>`).join('')}</div>`:''}
-  <h3 class="sec">Weekly routine</h3><p class="lede" style="margin-bottom:8px">Chores that repeat every week on the same day. They appear automatically; tick them off each day.</p>
-  <div class="routine">${rt}</div>
-  <h3 class="sec">Chore options and people</h3>
+  ${secFold('h|routine','Weekly routine',null,'',`<p class="lede" style="margin-bottom:8px">Chores that repeat every week on the same day. They appear automatically; tick them off each day.</p>
+  <div class="routine">${rt}</div>`)}
+  ${secFold('h|chopts','Chore options and people',null,'',`
   <div class="lbl">Chores</div><div class="chips" style="margin:4px 0 12px">${HM.chores.map((o,i)=>`<span class="ridea">${esc(o)}<button data-hchdel="${i}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</div>
   <div class="radd" style="margin-bottom:14px"><input type="text" id="hch-new" maxlength="40" placeholder="Add a chore option" autocomplete="off"><button class="btn" data-hchadd>Add</button></div>
   <div class="lbl">People</div><div class="chips" style="margin:4px 0 0">${HM.people.map((p,i)=>`<span class="ridea"><i class="pdot" style="--p:${pCol(p)}"></i>${esc(p)}${HM.people.length>1?`<button data-hpdel="${i}" aria-label="Remove ${esc(p)}">×</button>`:''}</span>`).join('')}</div>
-  <div class="radd"><input type="text" id="hpp-new" maxlength="24" placeholder="Add a person" autocomplete="off"><button class="btn" data-hpadd>Add</button></div>`;
+  <div class="radd"><input type="text" id="hpp-new" maxlength="24" placeholder="Add a person" autocomplete="off"><button class="btn" data-hpadd>Add</button></div>`)}`;
 }
 function buyRow(b){
   return `<div class="brow${b.done?' on':''}" style="--k:${bCol(b.cat)}"><button class="ck" data-hbuy="${esc(b.id)}" aria-pressed="${!!b.done}" aria-label="Bought ${esc(b.name)}">${CHECK}</button><div class="ct"><b>${esc(b.name)}</b><span>${esc(qtyTxt(b))}${b.done?`${qtyTxt(b)?' · ':''}bought ${shortDate(parse(b.done))}${b.cat==='Groceries'?' · in grocery log':''}`:''}</span></div><button class="x" data-hbedit="${esc(b.id)}" aria-label="Edit">✎</button><button class="x" data-hbdel="${esc(b.id)}" aria-label="Delete">${ui.sure==='hb'+b.id?'Delete?':'×'}</button></div>`;
@@ -2054,8 +2058,8 @@ function hBuy(){
   ${cats.length>1?`<div class="catbar scroll">${[['all','All']].concat(cats.map(c=>[c,c])).map(([v,l])=>`<button class="cchip${cf===v?' on':''}" data-hbf="${esc(v)}" style="--k:${v==='all'?'var(--ink)':bCol(v)}">${v!=='all'?'<i></i>':''}${esc(l)}</button>`).join('')}</div>`:''}
   ${shown.length?`<div class="list">${groups}</div>`:'<p class="mute">Your list is empty. Add things above.</p>'}
   ${done.length?`<div class="sechead">${foldHead('buy|bought','Bought',done.length,'','var(--mute)',false)}</div>${fold['buy|bought']?'':`<div class="list">${done.slice(0,40).map(buyRow).join('')}</div><p><button class="btn alt sm" data-hbclear>Clear bought items</button></p>`}`:''}
-  <h3 class="sec">Categories</h3><div class="chips">${HM.bcats.map((c,i)=>`<span class="ridea"><i class="pdot" style="--p:${bCol(c)}"></i>${esc(c)}${c==='Groceries'?'':`<button data-hbcdel="${i}" aria-label="Remove ${esc(c)}">×</button>`}</span>`).join('')}</div>
-  <div class="radd"><input type="text" id="hbc-new" maxlength="24" placeholder="Add a category, e.g. Stationery" autocomplete="off"><button class="btn" data-hbcadd>Add</button></div>`;
+  ${secFold('h|bcats','Categories',HM.bcats.length,'',`<div class="chips">${HM.bcats.map((c,i)=>`<span class="ridea"><i class="pdot" style="--p:${bCol(c)}"></i>${esc(c)}${c==='Groceries'?'':`<button data-hbcdel="${i}" aria-label="Remove ${esc(c)}">×</button>`}</span>`).join('')}</div>
+  <div class="radd"><input type="text" id="hbc-new" maxlength="24" placeholder="Add a category, e.g. Stationery" autocomplete="off"><button class="btn" data-hbcadd>Add</button></div>`)}`;
 }
 function gRange(){
   const p=ui.gper||'tm',mon=monOf(T);
@@ -2598,7 +2602,7 @@ $('#app').addEventListener('click',e=>{
   else if(d.cper){const g=find(d.cper),k=ui.sel;if(g&&canLog(k)){const c=Object.assign({},g.c||{}),e=Object.assign({},c[k]||{});e.p=e.p?0:1;if(!e.p)e.f='';
       if(!e.p&&!(e.s&&e.s.length)&&!(e.n&&e.n.trim()))delete c[k];else c[k]=e;g.c=c;cache();render();toast(e.p?'Period logged':'Removed')}}
   else if(d.cdd){openCForm(d.g||ui.detail,d.cdd)}
-  else if(d.fold){fold[d.fold]=!fold[d.fold];saveFold();render()}
+  else if(d.fold){fold[d.fold]=!shut(d.fold);saveFold();render()}
   else if(d.catf){catf=d.catf;try{localStorage.setItem(LS+':catf',catf)}catch(e){}render();scrollTo(0,0)}
   else if('cadd' in d){const i=$('#c-new'),v=i&&i.value.trim();if(!v)return;if(S.cats.length>=20){note('That is plenty of categories. Remove one to add another.');return}if(S.cats.some(c=>c.name.toLowerCase()===v.toLowerCase())){note('You already have that category.');return}S.cats.push({id:uid('c'),name:v.slice(0,24)});saveS();note('');render();const n=$('#c-new');if(n)n.focus()}
   else if(d.cpick){ui.cpick=ui.cpick===d.cpick?null:d.cpick;render()}
