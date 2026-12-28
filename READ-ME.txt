@@ -1,4 +1,4 @@
-#AluPatty LIFE APP - version 20 (progress photos)
+#AluPatty LIFE APP - version 21 (Travel category + category icons)
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
@@ -7,12 +7,14 @@ UPLOAD
    leave out this READ-ME) > Commit changes.
 3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
 
-WHAT'S NEW IN 20 - PROGRESS PHOTOS
-- Turn it on per goal: open the goal > Edit > Progress photos > On.
-- The check-in card then has "Add a photo" (take one or pick from your
-  library). Up to 6 a day. It's also there in "Log my day, one by one".
-- On the goal's page: a Progress photos section with dates and that day's
-  value (e.g. 79.2 kg), a camera mark on calendar days with a photo,
-  a full-screen viewer (older/newer, delete) and "Compare first and latest".
-- Photos stay on this phone. Backups now include them, so the backup file
-  will be bigger. Save a backup before deleting the home-screen icon.
+WHAT'S NEW IN 21
+- New Travel category (added for you automatically), plus travel ideas:
+  Plan a trip, Weekend getaways, Visit places I have never been.
+- Every category has a small icon: on the category totals (Progress tab),
+  the coloured section headers and the filter chips.
+- Change an icon: Goals tab > Categories > tap the icon on a category >
+  pick from 17 icons. New categories get a matching icon automatically
+  where the name makes it obvious (e.g. Fitness, Kids, Reading).
+- Goals with only a few a year (e.g. 6 places) now say
+  "Aim: about 1 every 2 months" instead of "0 of 0.1 this week".
+- Demo has two travel goals.
