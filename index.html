@@ -476,6 +476,8 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .sycode{font:700 19px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;background:var(--card);border-radius:12px;padding:12px 14px;word-break:break-all;user-select:all;-webkit-user-select:all}
 .sychoice{display:grid;gap:10px;margin-top:4px}.sychoice button{text-align:left;background:var(--card);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
 .sychoice b{font-size:17px}.sychoice span{font-size:13px;color:var(--mute)}
+.ropts{display:grid;gap:8px;margin:6px 0 4px}.ropt{text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;border:2px solid transparent}
+.ropt b{font-size:16px}.ropt span{font-size:13px;color:var(--mute);line-height:1.35}.ropt.on{border-color:var(--ink)}
 .pgroup{margin-bottom:12px}
 .demo b{display:block;font-size:15px}.demo span{font-size:13px;display:block;max-width:44ch}
 </style>
@@ -2940,6 +2942,7 @@ $('#modal').addEventListener('click',e=>{
     else if('rfdel' in d){if(f.gid==='bonus')S.bonus.on=false;else{const g=find(f.gid);if(g){delete g.reward;cache()}}S.seenRewards=allEarned().length;saveS();ui.rform=null;renderRForm();render()}
     return}
   if(pendingRestore){
+    if(d.rhm){pendingRestore.hmode=d.rhm;renderRestore();return}
     if('ryes' in d){applyRestore(pendingRestore);note('Backup restored.')}
     if('ryes' in d||'rno' in d){pendingRestore=null;$('#modal').innerHTML='';ui.detail=null;render()}
     return;
@@ -2996,14 +2999,42 @@ picker.addEventListener('change',async()=>{
     if(!Array.isArray(list)||list.some(g=>!g||typeof g.id!=='string'||typeof g.name!=='string'))throw 0;
     pendingRestore={goals:list,settings:j&&j.settings&&typeof j.settings==='object'?j.settings:null,journal:j&&j.journal&&typeof j.journal==='object'?j.journal:null,home:j&&j.home&&typeof j.home==='object'?j.home:null,photos:j&&Array.isArray(j.photos)?j.photos:null};
     const n=list.length;
-    $('#modal').innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Restore backup?</h2><p>This replaces what's on this device with the backup's ${n} ${n===1?'resolution':'resolutions'} and their check-ins${pendingRestore.journal?', journal':''}${pendingRestore.home?', household planner':''}${pendingRestore.settings?', rewards and badges':''}.</p><div class="acts"><button class="btn alt" data-rno>Cancel</button><button class="btn" data-ryes>Restore</button></div></div></div>`;
+    pendingRestore.n=n;pendingRestore.hmode=syOn()?'merge':'replace';renderRestore();
   }catch(e){note("That file isn't a backup from this app.")}
 });
+function renderRestore(){
+  const p=pendingRestore;if(!p)return;const n=p.n,sh=syOn()&&p.home;
+  const opt=(k,t,d)=>`<button class="ropt${p.hmode===k?' on':''}" data-rhm="${k}" aria-pressed="${p.hmode===k}"><b>${t}</b><span>${d}</span></button>`;
+  $('#modal').innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Restore backup?</h2><p>This replaces what's on this phone with the backup's ${n} ${n===1?'resolution':'resolutions'} and their check-ins${p.journal?', journal':''}${p.settings?', rewards and badges':''}${p.home&&!sh?' and household planner':''}.</p>
+  ${sh?`<div class="lbl" style="margin-top:12px">Home tab (shared with the other phone)</div><div class="ropts">
+    ${opt('merge',"Add back what's missing",'Recommended. Keeps everything on the shared Home tab, including the other phone\'s newer changes, and brings back only items from the backup that are no longer there.')}
+    ${opt('skip','Leave the Home tab as it is','Restores everything else and doesn\'t touch the shared Home tab.')}
+    ${opt('replace','Replace it with the backup','Both phones go back to the backup. Anything either of you added or changed since then is lost.')}
+  </div>`:''}
+  <div class="acts"><button class="btn alt" data-rno>Cancel</button><button class="btn" data-ryes>Restore</button></div></div></div>`;
+}
+/* bring back Home items from a backup without removing or overwriting anything that is there now */
+function hRestoreMerge(old){
+  const O=JSON.parse(JSON.stringify(old||{}));let added=0;
+  const uni=(a,b)=>{const out=(a||[]).slice();for(const x of b||[])if(typeof x==='string'&&!out.includes(x)){out.push(x);added++}return out};
+  for(const f of ['people','chores','bcats','units'])if(Array.isArray(O[f]))HM[f]=uni(HM[f],O[f]);
+  if(O.opts&&typeof O.opts==='object')for(const sl of Object.keys(HM.opts))HM.opts[sl]=uni(HM.opts[sl],O.opts[sl]);
+  if(O.routine&&typeof O.routine==='object')for(let d=0;d<7;d++)for(const x of O.routine[d]||[])if(x&&x.id&&!HM.routine[d].some(y=>y&&y.id===x.id)){HM.routine[d].push(x);added++}
+  for(const f of ['buy','log','waste'])for(const r of Array.isArray(O[f])?O[f]:[])if(r&&r.id&&!HM[f].some(y=>y&&y.id===r.id)){HM[f].push(r);added++}
+  for(const f of ['menu','extra','cdone','skip'])for(const k of Object.keys(O[f]||{})){
+    if(!(k in HM[f])){HM[f][k]=O[f][k];added++;continue}
+    if(f==='menu'){const m=Object.assign({},HM.menu[k]);for(const sl of Object.keys(O.menu[k]||{}))if(!(m[sl]&&m[sl].length)&&O.menu[k][sl]&&O.menu[k][sl].length){m[sl]=O.menu[k][sl];added++}HM.menu[k]=m}
+    if(f==='extra'){const a=(HM.extra[k]||[]).slice();for(const x of O.extra[k]||[])if(x&&x.id&&!a.some(y=>y&&y.id===x.id)){a.push(x);added++}HM.extra[k]=a}
+  }
+  fixH();saveH();return added;
+}
 function applyRestore(p){
   goals=p.goals.map(g=>Object.assign({},g,{log:Object.assign({},g.log||{})}));cache();
   if(p.settings){S=Object.assign({rewards:DEFAULT_REWARDS.slice(),claimed:{},pick:{}},p.settings);fixS()}
   if(p.journal){J=Object.assign({wins:[],bucket:[],reflect:{}},p.journal);fixJ();saveJ()}
-  if(p.home){HM=JSON.parse(JSON.stringify(p.home));fixH();saveH()}
+  if(p.home){const mode=syOn()?p.hmode||'merge':'replace';
+    if(mode==='replace'){HM=JSON.parse(JSON.stringify(p.home));fixH();saveH()}
+    else if(mode==='merge'){const a=hRestoreMerge(p.home);setTimeout(()=>toast(a?`Home tab: ${a} ${a===1?'item':'items'} brought back`:'Home tab: nothing was missing'),600)}}
   S.seen=null;S.seenRewards=null;saveS();checkNew();
   if(p.photos)restorePhotos(p.photos).then(n=>{render();if(n)toast(`${n} ${n===1?'photo':'photos'} restored`)});
 }
