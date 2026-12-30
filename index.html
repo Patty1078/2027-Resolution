@@ -460,7 +460,8 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .pvcmp figcaption{margin-top:6px;font-size:13px;display:flex;flex-direction:column}.pvcmp figcaption span{color:#ffd23f;font-weight:700}
 .pvnote{text-align:center;font-weight:700;margin:4px 0 0}
 .cchip .ci{width:16px;height:16px;color:var(--k);flex:none}.cchip.on .ci{color:#fff}
-.cath .chi{width:22px;height:22px;flex:none}.cath.plain .chi{color:var(--k)}
+.cath .chi{width:22px;height:22px;flex:none}
+.cath.hasbar{position:relative;overflow:hidden;padding-bottom:17px}.cath .cbar{position:absolute;left:14px;right:14px;bottom:8px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);text-decoration:none}.cath .cbar u{display:block;height:100%;border-radius:3px;background:#fff}.cath.plain .chi{color:var(--k)}
 .crn{display:flex;align-items:center;gap:10px}
 .cic{width:32px;height:32px;border-radius:10px;background:var(--k);color:#fff;display:grid;place-items:center;flex:none}.cic .ci{width:19px;height:19px}
 .catm{padding-left:6px}
@@ -1012,14 +1013,16 @@ const CATX=['#d63384','#5b8c00','#c2410c','#0e7490','#7c3aed','#b45309'];
 const catColor=c=>!c?'#8a857e':CATCOL[c.id]||CATX[Math.max(0,S.cats.indexOf(c))%CATX.length];
 let fold={};try{fold=JSON.parse(localStorage.getItem((DEMO?'res2027:demo':'res2027:v1')+':fold')||'{}')||{}}catch(e){}
 const saveFold=()=>{try{localStorage.setItem(LS+':fold',JSON.stringify(fold))}catch(e){}};
-const foldHead=(key,title,count,sum,col,big,ic)=>`<button class="cath${big?'':' plain'}${shut(key)?' shut':''}" data-fold="${esc(key)}" aria-expanded="${!shut(key)}" style="--k:${col}">${ic||''}<b>${esc(title)}</b>${count!=null?`<span class="cn">${count}</span>`:''}${sum?`<span class="cs">${esc(sum)}</span>`:''}<i aria-hidden="true">⌄</i></button>`;
+const foldHead=(key,title,count,sum,col,big,ic,bar)=>`<button class="cath${big?'':' plain'}${bar!=null?' hasbar':''}${shut(key)?' shut':''}" data-fold="${esc(key)}" aria-expanded="${!shut(key)}" style="--k:${col}">${ic||''}<b>${esc(title)}</b>${count!=null?`<span class="cn">${count}</span>`:''}${sum?`<span class="cs">${esc(sum)}</span>`:''}<i aria-hidden="true">⌄</i>${bar!=null?`<s class="cbar"><u style="width:${Math.round(Math.max(0,Math.min(1,bar))*100)}%"></u></s>`:''}</button>`;
 const shut=k=>window.__allOpen?false:fold[k]===undefined?!!FOLD_DEF[k]:!!fold[k];
 const FOLD_DEF={'goals|cats':1,'goals|rem':1,'goals|demo':1,'rw|claimed':1,'rw|ideas':1,'j|bideas':1,'h|opts':1,'h|routine':1,'h|chopts':1,'h|bcats':1};
 const secFold=(key,title,count,sum,body)=>`<div class="secf">${foldHead(key,title,count,sum||'','var(--ink)',false)}</div>${shut(key)?'':`<div class="secb">${body}</div>`}`;
 const groupHtml=(list,fn,tab,sumFn)=>{if(catf!=='all'||!catsUsed().length)return list.map(fn).join('');
-  return catGroups(list).map(({c,it})=>{const key=tab+'|'+(c?c.id:'none');return foldHead(key,c?c.name:'No category',it.length,sumFn?sumFn(it):'',catColor(c),true,catIcon(c,'ci chi'))+(fold[key]?'':`<div class="cgrp">${it.map(fn).join('')}</div>`)}).join('')};
+  return catGroups(list).map(({c,it})=>{const key=tab+'|'+(c?c.id:'none');return foldHead(key,c?c.name:'No category',it.length,sumFn?sumFn(it):'',catColor(c),true,catIcon(c,'ci chi'),tab==='progress'?avgPct(it):undefined)+(fold[key]?'':`<div class="cgrp">${it.map(fn).join('')}</div>`)}).join('')};
 const doneToday=(g,k)=>g.kind==='habit'?dayDone(g,k):g.kind==='amount'?val(g,k)>0:g.kind==='measure'?hasM(g,k):null;
 const sumToday=k=>it=>{const c=it.map(g=>doneToday(g,k)).filter(x=>x!=null);return c.length?`${c.filter(Boolean).length} of ${c.length} done`:''};
+const avgPct=it=>{const pc=it.map(pctOf).filter(x=>x!=null);return pc.length?pc.reduce((a,b)=>a+b,0)/pc.length:0};
+const sumProg=it=>{const pc=it.map(pctOf).filter(x=>x!=null),on=it.filter(g=>['ahead','ok'].includes(status(g).cls)).length;return `${T>=START?on+' on pace · ':''}${pc.length?Math.round(avgPct(it)*100):0}% done`};
 const sumPct=it=>{const pc=it.map(pctOf).filter(x=>x!=null);return pc.length?`${Math.round(pc.reduce((a,b)=>a+b,0)/pc.length*100)}% done`:''};
 let J={wins:[],bucket:[],reflect:{}};
 try{const j=JSON.parse(localStorage.getItem(LSJ)||'null');if(j&&typeof j==='object')J=Object.assign(J,j)}catch(e){}
@@ -1494,8 +1497,7 @@ function viewProgress(){
   if(!goals.length)return emptyState();
   const e=elapsed(),w=Math.max(0,curW);
   const used=catsUsed();
-  const summary=catf==='all'&&used.length?`<h3 class="sec" style="margin-top:4px">By category</h3><div class="list">${catGroups(sorted()).map(({c,it})=>{const pc=it.map(pctOf).filter(x=>x!=null),avg=pc.length?pc.reduce((a,b)=>a+b,0)/pc.length:0,on=it.filter(g=>['ahead','ok'].includes(status(g).cls)).length;
-      return `<button class="crow" data-catf="${c?esc(c.id):'none'}" style="--k:${catColor(c)}"><div class="ph"><b class="crn"><span class="cic">${catIcon(c)}</span>${esc(c?c.name:'No category')}</b><span class="mute">${it.length} ${it.length===1?'goal':'goals'}${e?` · ${on} on pace`:''}</span></div><div class="bar" style="--f:var(--k)"><i style="width:${Math.round(avg*100)}%"></i></div><div class="pn"><span>${Math.round(avg*100)}% of targets done</span><span>›</span></div></button>`}).join('')}</div><h3 class="sec">All goals</h3>`:'';
+  const summary='';
   const rowFn=g=>{
     const st=status(g),id=esc(g.id),head=`<div class="ph"><b>${esc(g.name)}</b><span class="st ${st.cls}">${esc(st.txt)}</span></div>`;
     if(g.kind==='once'){const n=stepsOf(g).length,f=onceFrac(g);
@@ -1510,7 +1512,7 @@ function viewProgress(){
     const yt=yearTarget(g),tot=total(g),exp=expected(g),ws=wkStreak(g),s=wk(g,w);
     return `<button class="prow" data-open="${id}" style="--c:${colorOf(g)};--f:${FILL[st.cls]}">${head}<div class="bar"><i style="width:${Math.min(100,yt?tot/yt*100:0)}%"></i>${e&&phase(g)==='live'?`<s style="left:${Math.min(100,yt?exp/yt*100:0)}%"></s>`:''}</div><div class="pn"><span><b>${esc(amt(g,tot))}</b> of ${esc(amt(g,yt))} target${periodTxt(g)?' · '+periodTxt(g):''}</span><span>${Math.round(yt?tot/yt*100:0)}%</span></div>${e&&active(g,w)?`<div class="meta"><span class="pill s-${s.state}">${esc(pillTxt(g,s,w))}</span>${ws.cur?`<span class="flame">${FLAME}${ws.cur}-week streak</span>`:''}${ws.best>ws.cur?`<span class="pill">Best: ${plural(ws.best,'week','weeks')}</span>`:''}</div>`:''}</button>`;
   };
-  const rows=groupHtml(catFilter(sorted()),rowFn,'progress',sumPct);
+  const rows=groupHtml(catFilter(sorted()),rowFn,'progress',sumProg);
   return `${catBar()}${summary}<p class="lede">${e?'Green is on track, amber slightly behind, red behind. For yearly targets, the dark line is where an even pace would put you today. One-time goals fill as you tick off steps, habits to break as your clean run grows, and trackers as you move from your first reading toward your target.':'Bars start filling on 1 January. Green means on track, amber slightly behind, red behind.'}</p><div class="list">${rows||'<p class="mute">No goals in this category yet.</p>'}</div>`;
 }
 
