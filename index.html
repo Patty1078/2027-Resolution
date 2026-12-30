@@ -478,6 +478,9 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .sychoice b{font-size:17px}.sychoice span{font-size:13px;color:var(--mute)}
 .ropts{display:grid;gap:8px;margin:6px 0 4px}.ropt{text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;border:2px solid transparent}
 .ropt b{font-size:16px}.ropt span{font-size:13px;color:var(--mute);line-height:1.35}.ropt.on{border-color:var(--ink)}
+.fsteps{display:grid;gap:10px;margin:6px 0 2px}.fstep{display:grid;grid-template-columns:22px minmax(0,1fr) 34px;gap:6px 6px;align-items:center;background:var(--card);border-radius:14px;padding:8px 6px 8px 4px}
+.fstep input{margin:0;min-width:0}.fstep input[type=text]{grid-column:2;grid-row:1}.fstep input[type=date]{grid-column:2;grid-row:2;font-size:15px;justify-self:start;min-width:170px}.fstep .x{grid-column:3;grid-row:1}.fsn{grid-column:1;grid-row:1;font-weight:800;color:var(--mute);text-align:center}
+.step .sdue{color:var(--mute)}.step .sdue.over{color:var(--bad,#d9302c);font-weight:700}.step .sdue.soon{color:#b77900;font-weight:700}.step .sdue.late{color:#b77900}.step .sdue.ok{color:var(--ok)}
 .pgroup{margin-bottom:12px}
 .demo b{display:block;font-size:15px}.demo span{font-size:13px;display:block;max-width:44ch}
 </style>
@@ -772,13 +775,24 @@ const expected=g=>yearTarget(g)*pElapsed(g)/pDays(g);
 const stepsOf=g=>Array.isArray(g.steps)?g.steps.filter(s=>s&&typeof s.t==='string'):[];
 const stepsDone=g=>stepsOf(g).filter(s=>s.done).length;
 const onceFrac=g=>g.doneOn?1:stepsOf(g).length?stepsDone(g)/stepsOf(g).length:0;
+/* steps can have their own dates: the next open step, and any open step whose date has passed */
+const stepDue=s=>s&&validDay(s.due)?parse(s.due):null;
+function stepPlan(g){const ss=stepsOf(g),today=T<START?START:T,open=ss.filter(s=>!s.done);
+  const late=open.filter(s=>{const d=stepDue(s);return d&&d<today});
+  const next=open.filter(s=>stepDue(s)).sort((a,b)=>stepDue(a)-stepDue(b)).find(s=>stepDue(s)>=today)||null;
+  const dueNow=ss.filter(s=>{const d=stepDue(s);return d&&d<=today}).length,doneOfDue=ss.filter(s=>{const d=stepDue(s);return d&&d<=today&&s.done}).length;
+  return{late,next,dueNow,doneOfDue,dated:ss.some(s=>stepDue(s))}}
 function onceStatus(g){
   if(g.doneOn&&validDay(g.doneOn))return{cls:'ahead',txt:'Achieved '+shortDate(parse(g.doneOn))};
+  const sp=stepPlan(g),today=T<START?START:T;
+  if(validDay(g.due)&&parse(g.due)<today)return{cls:'behind',txt:'Overdue · was due '+shortDate(parse(g.due))};
+  if(sp.late.length)return{cls:'behind',short:`Behind · ${plural(sp.late.length,'step','steps')} overdue`,txt:sp.late.length===1?`Behind · "${sp.late[0].t}" was due ${shortDate(stepDue(sp.late[0]))}`:`Behind · ${sp.late.length} steps overdue`};
+  if(sp.next){const left=Math.round((stepDue(sp.next)-today)/864e5);if(left<=7)return{cls:'close',txt:`Next step ${left===0?'due today':left===1?'due tomorrow':'due in '+left+' days'}`}}
   if(validDay(g.due)){const d=parse(g.due),left=Math.round((d-T)/864e5);
     if(left<0)return{cls:'behind',txt:'Overdue · was due '+shortDate(d)};
     if(left<=30)return{cls:'close',txt:left===0?'Due today':`Due in ${plural(left,'day','days')}`};
-    return{cls:'',txt:'Due '+shortDate(d)}}
-  return{cls:'',txt:'No deadline'};
+    return{cls:sp.dated?'ahead':'',txt:sp.dated?'On track · due '+shortDate(d):'Due '+shortDate(d)}}
+  return{cls:sp.dated?'ahead':'',txt:sp.dated?'On track':'No deadline'};
 }
 /* break-a-habit goals: log[date]=1 marks a slip */
 const isSlip=(g,k)=>val(g,k)>0;
@@ -1022,7 +1036,7 @@ function seedDemo(){
     {id:'d1',cat:'health',rem:{time:'07:00',days:[0,1,2,3,4],added:'2027-01-01'},name:'Exercise',kind:'habit',per:'week',target:4,color:'#ff4d2e',order:O,log:weekly(4,.78,2),reward:{type:'streak',every:2,text:'Movie night'}},
     {id:'d2',cat:'growth',name:'Read books',kind:'amount',target:24,unit:'books',color:'#2446ff',order:O+1,log:books,reward:{type:'pct',every:25,text:'Favourite takeaway'}},
     {id:'d3',cat:'health',name:'Meditate',kind:'habit',per:'week',target:5,color:'#0e9468',order:O+2,log:weekly(5,.6,3)},
-    {id:'d4',cat:'health',name:'Run a half marathon',kind:'once',due:'2027-09-19',target:1,color:'#8a3dff',order:O+3,log:{},steps:[{id:'s1',t:'Sign up for a race',done:'2027-02-03'},{id:'s2',t:'Run 10 km without stopping',done:'2027-04-11'},{id:'s3',t:'Run 16 km',done:''},{id:'s4',t:'Race day',done:''}],reward:{type:'done',every:1,text:'New running watch'}},
+    {id:'d4',cat:'health',name:'Run a half marathon',kind:'once',due:'2027-09-19',target:1,color:'#8a3dff',order:O+3,log:{},steps:[{id:'s1',t:'Sign up for a race',due:'2027-01-31',done:'2027-02-03'},{id:'s2',t:'Run 10 km without stopping',due:'2027-04-30',done:'2027-04-11'},{id:'s3',t:'Run 16 km',due:'2027-07-15',done:''},{id:'s4',t:'Race day',due:'2027-09-19',done:''}],reward:{type:'done',every:1,text:'New running watch'}},
     {id:'d5',cat:'health',name:'Quit smoking',kind:'quit',since:'2027-01-01',target:60,color:'#0096b8',order:O+4,log:{'2027-01-09':1,'2027-02-02':1,'2027-03-15':1,'2027-04-30':1},reward:{type:'clean',every:30,text:'Spa day'}},
     {id:'d8',cat:'health',name:'Drink 8 glasses of water',kind:'habit',per:'week',target:6,daily:8,color:'#0096b8',order:O+2.5,log:(()=>{const l={};for(const d of days){const n=Math.min(9,Math.floor(rnd()*5)+(rnd()<.7?5:2));l[ymd(d)]=n}l[ymd(T)]=5;return l})()},
     {id:'d6',cat:'money',name:'Save money',kind:'amount',target:5000,unit:'$',color:'#e89b00',order:O+5,log:money},
@@ -1037,13 +1051,13 @@ function seedDemo(){
       ['2027-06-06','2027-06-07','2027-06-08'].forEach((k,i)=>{c[k]=Object.assign(c[k]||{p:0,f:'',s:[],n:''},{lh:i===2?'pos':'neg',mu:i===0?'creamy':'egg'})});
       c['2027-06-05']=Object.assign(c['2027-06-05']||{p:0,f:'',s:[],n:''},{sx:'p'});c['2027-06-09']=Object.assign(c['2027-06-09']||{p:0,f:'',s:[],n:''},{sx:'p'});
       c['2027-06-15']=Object.assign(c['2027-06-15']||{},{p:0,f:'',s:['Headache'],n:'',pain:3,m:['Paracetamol']});c['2027-06-16']=Object.assign(c['2027-06-16']||{},{p:0,f:'',s:['Bloating','Cravings'],n:''});return c})()},
-    {id:'d13',cat:'career',name:'Get a project management certificate',kind:'once',due:'2027-10-31',target:1,color:'#8a3dff',order:O+9,log:{},steps:[{id:'c1',t:'Choose the course',done:'2027-01-20'},{id:'c2',t:'Finish module 1',done:'2027-03-30'},{id:'c3',t:'Finish module 2',done:'2027-06-02'},{id:'c4',t:'Pass the exam',done:''}]},
+    {id:'d13',cat:'career',name:'Get a project management certificate',kind:'once',due:'2027-10-31',target:1,color:'#8a3dff',order:O+9,log:{},steps:[{id:'c1',t:'Choose the course',due:'2027-01-31',done:'2027-01-20'},{id:'c2',t:'Finish module 1',due:'2027-03-31',done:'2027-03-30'},{id:'c3',t:'Finish module 2',due:'2027-05-31',done:'2027-06-02'},{id:'c4',t:'Pass the exam',due:'2027-10-31',done:''}]},
     {id:'d14',cat:'career',name:'Coffee with someone new at work',kind:'habit',per:'month',target:2,color:'#0096b8',order:O+10,log:{'2027-01-12':1,'2027-01-26':1,'2027-02-09':1,'2027-02-23':1,'2027-03-16':1,'2027-04-06':1,'2027-04-20':1,'2027-05-11':1,'2027-05-25':1,'2027-06-08':1}},
     {id:'d11',cat:'health',name:'Dry January',kind:'quit',since:'2027-01-01',to:'2027-01-31',target:31,color:'#8a3dff',order:O+7,log:{}},
     {id:'d12',cat:'health',name:'30-day yoga challenge',kind:'habit',per:'week',target:7,from:'2027-07-01',to:'2027-07-30',color:'#0e9468',order:O+8,log:{}},
     {id:'d7',cat:'fun',name:'Visit Japan',kind:'once',due:'2027-05-31',target:1,color:'#ff4d2e',order:O+6,log:{},doneOn:'2027-04-22',steps:[{id:'j1',t:'Save for flights',done:'2027-02-20'},{id:'j2',t:'Book flights and hotel',done:'2027-03-08'}],reward:{type:'done',every:1,text:'A day trip'}}
   ];
-  goals.push({id:'d17',cat:'travel',name:'Family trip to Kerala',kind:'once',due:'2027-10-20',target:1,color:'#0b8fd8',order:O+3.5,log:{},steps:[{id:'s1',t:'Pick the dates',done:'2027-03-14'},{id:'s2',t:'Book flights',done:'2027-05-22'},{id:'s3',t:'Book the houseboat',done:''},{id:'s4',t:'Pack and go',done:''}]});
+  goals.push({id:'d17',cat:'travel',name:'Family trip to Kerala',kind:'once',due:'2027-10-20',target:1,color:'#0b8fd8',order:O+3.5,log:{},steps:[{id:'s1',t:'Pick the dates',due:'2027-03-15',done:'2027-03-14'},{id:'s2',t:'Book flights',due:'2027-05-31',done:'2027-05-22'},{id:'s3',t:'Book the houseboat',due:'2027-06-15',done:''},{id:'s4',t:'Pack and go',due:'2027-10-19',done:''}]});
   goals.push({id:'d18',cat:'travel',name:'Visit new places',kind:'amount',target:6,unit:'places',color:'#0b8fd8',order:O+3.6,log:{'2027-01-23':1,'2027-03-06':1,'2027-04-17':1}});
   goals.find(g=>g.id==='d9').photos=true;goals.find(g=>g.id==='d9').ph=Object.fromEntries(['2027-01-04','2027-02-01','2027-03-01','2027-04-05','2027-05-03','2027-06-07'].map(k=>[k,['dp-d9-'+k]]));
   {const sk={};for(const d of days){if(d.getDate()%7!==3&&d.getDate()%11!==5)sk[ymd(d)]=1}
@@ -1074,7 +1088,7 @@ function seedDemo(){
   const earned=allEarned();earned.slice(0,Math.max(0,earned.length-2)).forEach(x=>{if(x.g)x.g.rclaim=Object.assign({},x.g.rclaim||{},{[x.key]:{on:'2027-06-01',text:x.text}})});
   cache();saveJ();saveS();try{localStorage.setItem(LS+':seeded',DEMO_SEED);localStorage.removeItem(LS+':fold');localStorage.removeItem(LS+':catf')}catch(e){}fold={};catf='all';
 }
-const DEMO_SEED='20';
+const DEMO_SEED='21';
 if(DEMO){let seeded=null;try{seeded=localStorage.getItem(LS+':seeded')}catch(e){}if(seeded!==DEMO_SEED)setTimeout(()=>{seedDemo();render();checkNew()},0)}
 const demoBar=()=>DEMO?`<div class="demo"><div><b>Demo mode</b><span>Pretending it's ${longDate(T)} 2027, with sample data. Your real goals aren't touched.</span></div><div class="chips" style="margin:0"><button class="btn sm" data-demoexit>Exit demo</button><button class="btn alt sm" data-demoreset>Reset</button></div></div>`:'';
 let pending=false;
@@ -1143,7 +1157,7 @@ const unclaimedAll=()=>allEarned().filter(x=>!x.claimed);
 /* ---------- reminders via Calendar (.ics with an alert) ---------- */
 const DAYCODE=['MO','TU','WE','TH','FR','SA','SU'],DAYL=['M','T','W','T','F','S','S'],DAYF=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 function t12(t){const[h,m]=String(t||'20:00').split(':').map(Number);return `${(h%12)||12}:${pad(m||0)} ${h<12?'am':'pm'}`}
-function remTxt(r){if(!r||!r.time)return'';const d=(r.days||[]).slice().sort();const dt=d.length===7?'every day':d.join()==='0,1,2,3,4'?'weekdays':d.join()==='5,6'?'weekends':d.map(i=>DAYF[i]).join(', ');return `${t12(r.time)} ${dt}`}
+function remTxt(r){if(!r||!r.time)return'';if(r.mode==='dates'){const ds=(r.dates||[]).filter(validDay).sort();return `${t12(r.time)} on ${ds.length<=3?ds.map(k=>shortDate(parse(k))).join(', '):ds.length+' dates, '+shortDate(parse(ds[0]))+' to '+shortDate(parse(ds[ds.length-1]))}`}const d=(r.days||[]).slice().sort();const dt=d.length===7?'every day':d.join()==='0,1,2,3,4'?'weekdays':d.join()==='5,6'?'weekends':d.map(i=>DAYF[i]).join(', ');return `${t12(r.time)} ${dt}`}
 const icsEsc=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 const icsDT=(d,t)=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${t.replace(':','')}00`;
 function remRange(gid){
@@ -1153,6 +1167,7 @@ function remRange(gid){
   const from=a>T?a:(T<START?START:T);return{from,to:b<from?from:b};
 }
 function buildIcs(gid,r){
+  if(r.mode==='dates')return buildIcsDates(gid,r);
   const g=gid==='app'?null:find(gid),rg=remRange(gid);if(!rg)return'';
   const days=(r.days||[]).slice().sort();let d=new Date(rg.from);
   for(let i=0;i<8&&!days.includes((d.getDay()+6)%7);i++)d=addDays(d,1);
@@ -1167,6 +1182,19 @@ function buildIcs(gid,r){
     `RRULE:${rule};UNTIL=${icsDT(rg.to,'23:59')}`,`SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc(desc)}`,`URL:${url}`,'TRANSP:TRANSPARENT',
     'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
 }
+function buildIcsDates(gid,r){
+  const g=find(gid);if(!g)return'';const ds=(r.dates||[]).filter(validDay).sort();if(!ds.length)return'';
+  const[h,m]=r.time.split(':').map(Number),endT=`${pad((h+(m+10>=60?1:0))%24)}:${pad((m+10)%60)}`;
+  const due=validDay(g.due)?parse(g.due):null,url=location.href.split('?')[0].split('#')[0];
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),now=Date.now();
+  const ev=ds.map((k,i)=>{const d=parse(k),left=due?Math.round((due-d)/864e5):null;
+    const stp=stepsOf(g).find(x=>!x.done&&x.due===k);
+    const title=stp?`${g.name}: ${stp.t} · due today`:g.name+(left===0?' · due today':left>0?` · due in ${left===1?'1 day':left<=13?left+' days':Math.round(left/7)+' weeks'}`:'');
+    const desc=`Reminder for: ${g.name}.${due?' Due '+longDate(due)+'.':''} Open #AluPatty LIFE APP to tick it off.`;
+    return ['BEGIN:VEVENT',`UID:${g.id}-${k}-${now}-${i}@2027-resolutions`,`DTSTAMP:${stamp}`,`DTSTART:${icsDT(d,r.time)}`,`DTEND:${icsDT(endT<r.time?addDays(d,1):d,endT)}`,
+      `SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc(desc)}`,`URL:${url}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AluPatty LIFE APP//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n';
+}
 function reminderLine(g){
   const r=g.rem;
   return `<div class="rline"><div>${r&&r.time?`Reminder: <b>${esc(remTxt(r))}</b> <span class="mute">(in your Calendar)</span>`:'<span class="mute">No reminder</span>'}</div><button class="btn alt sm" data-remset="${esc(g.id)}">${r&&r.time?'Change':'Set a reminder'}</button></div>`;
@@ -1174,7 +1202,10 @@ function reminderLine(g){
 function openRemForm(gid){
   const cur=gid==='app'?S.rem:(find(gid)||{}).rem;const g=gid==='app'?null:find(gid);
   const defDays=g&&g.kind==='measure'&&logDays(g)&&logDays(g)<7?[0,2,4].slice(0,Math.max(1,Math.min(3,logDays(g)))):[0,1,2,3,4,5,6];
-  ui.remf={gid,time:cur&&cur.time||(gid==='app'?'21:00':'20:00'),days:cur&&Array.isArray(cur.days)&&cur.days.length?cur.days.slice():defDays,had:!!(cur&&cur.time),step:'set'};
+  const once=!!(g&&g.kind==='once'),due=g&&validDay(g.due)?g.due:null,tk=ymd(T<START?START:T);
+  let defDates=[];if(once&&due){defDates=[[7],[1],[0]].map(([n])=>ymd(addDays(parse(due),-n))).filter(k=>k>=tk)}
+  ui.remf={gid,time:cur&&cur.time||(gid==='app'?'21:00':once?'09:00':'20:00'),days:cur&&Array.isArray(cur.days)&&cur.days.length?cur.days.slice():defDays,had:!!(cur&&cur.time),step:'set',
+    once,mode:cur&&cur.mode?cur.mode:once?'dates':'repeat',dates:cur&&Array.isArray(cur.dates)?cur.dates.filter(validDay).slice():defDates};
   renderRemForm();
 }
 function renderRemForm(){
@@ -1182,7 +1213,7 @@ function renderRemForm(){
   const g=f.gid==='app'?null:find(f.gid),rg=remRange(f.gid);
   const pre=[['all','Every day',[0,1,2,3,4,5,6]],['wd','Weekdays',[0,1,2,3,4]],['we','Weekends',[5,6]]];
   if(f.step==='done'){m.innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rm-h"><h2 id="rm-h">Add it to your Calendar</h2>
-    <ol class="steps2"><li>Your iPhone should show the reminder or a download. If you see a download, tap the <b>download arrow</b> at the top or bottom of the screen, then the file.</li><li>Tap <b>Add All</b> (or <b>Add to Calendar</b>) and pick a calendar.</li><li>You'll get an alert at <b>${esc(t12(f.time))}</b> on the days you chose${rg?`, until ${shortDate(rg.to)}`:''}.</li></ol>
+    <ol class="steps2"><li>Your iPhone should show the reminder or a download. If you see a download, tap the <b>download arrow</b> at the top or bottom of the screen, then the file.</li><li>Tap <b>Add All</b> (or <b>Add to Calendar</b>) and pick a calendar.</li><li>You'll get an alert at <b>${esc(t12(f.time))}</b> ${f.once&&f.mode==='dates'?`on ${f.dates.length===1?'the date':'each of the '+f.dates.length+' dates'} you chose`:`on the days you chose${rg?`, until ${shortDate(rg.to)}`:''}`}.</li></ol>
     <p class="hint">Nothing happened? Tap <b>Share the file</b>, choose Mail, and send it to yourself. Opening it from Apple Mail on your iPhone lets you add it to Calendar.</p>
     <p class="hint">To change or stop a reminder later, delete the repeating event in the Calendar app.</p>
     <div class="acts"><button class="btn alt" data-remshare>Share the file</button><button class="btn" data-remclose>Done</button></div></div></div>`;return}
@@ -1190,13 +1221,25 @@ function renderRemForm(){
   <h2 id="rm-h">${g?'Reminder for '+esc(g.name):'Daily check-in reminder'}</h2>
   <p class="mute" style="margin:-8px 0 16px">Your iPhone Calendar will pop up an alert at this time. Works even when the app is closed.</p>
   <label>Time<input type="time" id="rm-time" value="${esc(f.time)}"></label>
-  <div class="lbl">Days</div>
+  ${f.once?`<div class="seg" style="margin:0 0 14px"><button data-remmode="dates" class="${f.mode==='dates'?'on':''}">On chosen dates</button><button data-remmode="repeat" class="${f.mode==='repeat'?'on':''}">Repeat weekly</button></div>`:''}
+  ${f.once&&f.mode==='dates'?remDatesHtml(f,g):`<div class="lbl">Days</div>
   <div class="chips" style="margin:0 0 10px">${pre.map(([k,l,d])=>`<button class="chip${f.days.slice().sort().join()===d.join()?' on':''}" data-rempre="${k}">${l}</button>`).join('')}</div>
   <div class="seg7">${DAYL.map((l,i)=>`<button data-remday="${i}" class="${f.days.includes(i)?'on':''}" aria-pressed="${f.days.includes(i)}" aria-label="${DAYF[i]}">${l}</button>`).join('')}</div>
-  ${rg?`<p class="hint">Repeats from ${shortDate(rg.from)} to ${shortDate(rg.to)}${g&&g.kind!=='once'&&!fullYear(g)?', the dates this goal runs':''}.</p>`:''}
+  ${rg?`<p class="hint">Repeats from ${shortDate(rg.from)} to ${shortDate(rg.to)}${g&&g.kind!=='once'&&!fullYear(g)?', the dates this goal runs':''}.</p>`:''}`}
   <p class="err" id="rm-err"></p>
   <div class="acts">${f.had?'<button class="btn warn" data-remdel>Forget</button>':''}<button class="btn alt" data-remcancel>Cancel</button><button class="btn" data-remsave>Add to Calendar</button></div>
   </div></div>`;
+}
+function remDatesHtml(f,g){
+  const due=validDay(g.due)?g.due:null,tk=ymd(T<START?START:T),ds=f.dates.slice().sort();
+  const quick=due?[[0,'On the due day'],[1,'1 day before'],[3,'3 days before'],[7,'1 week before'],[14,'2 weeks before'],[30,'1 month before']].map(([n,l])=>({k:ymd(addDays(parse(due),-n)),l})).filter(x=>x.k>=tk):[];
+  return `${due?`<div class="lbl">Due ${longDate(parse(due))}</div><div class="chips" style="margin:4px 0 12px">${quick.map(x=>`<button class="chip${ds.includes(x.k)?' on':''}" data-remq="${x.k}" aria-pressed="${ds.includes(x.k)}">${x.l}</button>`).join('')||'<span class="mute">The due date has passed.</span>'}</div>`:`<p class="hint" style="margin-top:-4px">This goal has no due date. Pick the days you want a nudge, or add a due date in Edit goal for quick options.</p>`}
+  ${(()=>{const sd=stepsOf(g).filter(x=>!x.done&&validDay(x.due)&&x.due>=tk);return sd.length?`<div class="lbl">Step dates</div><div class="chips" style="margin:4px 0 12px">${sd.map(x=>`<button class="chip${ds.includes(x.due)?' on':''}" data-remq="${x.due}" aria-pressed="${ds.includes(x.due)}">${esc(x.t)} · ${shortDate(parse(x.due))}</button>`).join('')}</div>`:''})()}
+  <div class="lbl">Add any date</div>
+  <div class="radd" style="margin:4px 0 12px"><input type="date" id="rm-date" min="${tk}" value="" aria-label="Reminder date"><button class="btn alt" data-remdadd>Add</button></div>
+  <div class="lbl">Reminders on${ds.length?` · ${ds.length}`:''}</div>
+  <div class="chips" style="margin:4px 0 8px">${ds.length?ds.map(k=>`<span class="ridea">${shortDate(parse(k))}<button data-remdx="${k}" aria-label="Remove ${shortDate(parse(k))}">×</button></span>`).join(''):'<span class="mute">No dates yet.</span>'}</div>
+  <p class="hint">Each date becomes a one-off alert in your Calendar${due?' saying how long is left until the due date':''}.</p>`;
 }
 function remFile(){const f=ui.remf;const ics=buildIcs(f.gid,f);const g=f.gid==='app'?null:find(f.gid);
   const nm=((g?g.name:'2027 check-in').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')||'reminder')+'-reminder.ics';
@@ -1204,8 +1247,10 @@ function remFile(){const f=ui.remf;const ics=buildIcs(f.gid,f);const g=f.gid==='
 function saveRem(){
   const f=ui.remf,t=$('#rm-time');if(t)f.time=t.value;
   if(!/^\d{2}:\d{2}$/.test(f.time||'')){$('#rm-err').textContent='Pick a time.';return}
-  if(!f.days.length){$('#rm-err').textContent='Pick at least one day.';return}
-  const r={time:f.time,days:f.days.slice().sort(),added:ymd(T)};
+  const dm=f.once&&f.mode==='dates';
+  if(dm&&!f.dates.length){$('#rm-err').textContent='Pick at least one date.';return}
+  if(!dm&&!f.days.length){$('#rm-err').textContent='Pick at least one day.';return}
+  const r=dm?{time:f.time,mode:'dates',dates:f.dates.slice().sort(),added:ymd(T)}:{time:f.time,days:f.days.slice().sort(),added:ymd(T)};
   if(f.gid==='app')S.rem=r,saveS();else{const g=find(f.gid);if(g){g.rem=r;cache()}}
   const{ics,nm}=remFile();
   try{const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){}
@@ -1399,7 +1444,7 @@ function cardHtml0(g,s,w,can){
   if(g.kind==='measure')return measureCard(g,w);
   if(g.kind==='once'){
     const st=onceStatus(g),n=stepsOf(g).length,on=!!g.doneOn;
-    return `<article class="card" style="--c:${c}"><button class="open" data-open="${id}"><b>${esc(g.name)}</b><div class="meta"><span class="pill ${st.cls==='ahead'?'s-met':st.cls==='behind'?'s-missed':st.cls==='close'?'s-open':''}">${esc(st.txt)}</span></div><span>${n?`${stepsDone(g)} of ${n} steps done · tap for steps`:'One-time goal · tick when achieved'}</span></button><button class="tick${on?' on':''}" data-once="${id}" aria-pressed="${on}" aria-label="${esc(g.name)} achieved" ${can||on?'':'disabled'}>${CHECK}</button></article>`;
+    return `<article class="card" style="--c:${c}"><button class="open" data-open="${id}"><b>${esc(g.name)}</b><div class="meta"><span class="pill ${st.cls==='ahead'?'s-met':st.cls==='behind'?'s-missed':st.cls==='close'?'s-open':''}">${esc(st.short||st.txt)}</span></div><span>${n?`${stepsDone(g)} of ${n} steps done${!on&&stepPlan(g).next?` · next: ${esc(stepPlan(g).next.t)} by ${shortDate(stepDue(stepPlan(g).next))}`:' · tap for steps'}`:'One-time goal · tick when achieved'}</span></button><button class="tick${on?' on':''}" data-once="${id}" aria-pressed="${on}" aria-label="${esc(g.name)} achieved" ${can||on?'':'disabled'}>${CHECK}</button></article>`;
   }
   if(g.kind==='quit'){
     const st=wk(g,w),q=quitStats(g),sl=isSlip(g,ui.sel),ok=canLogG(g,ui.sel);
@@ -1582,14 +1627,19 @@ function monthGrid(g,cellFn){
 const tile=(l,v,cls)=>`<div class="tile${cls?' '+cls:''}"><span>${l}</span><b>${v}</b></div>`;
 function detailOnce(g){
   const c=colorOf(g),st=onceStatus(g),ss=stepsOf(g),dn=stepsDone(g);
-  const steps=ss.map(s=>`<button class="step${s.done?' on':''}" data-ostep="${esc(s.id)}" aria-pressed="${!!s.done}"><i>${CHECK}</i><span>${esc(s.t)}</span>${s.done&&validDay(s.done)?`<small>${shortDate(parse(s.done))}</small>`:''}</button>`).join('');
+  const today=T<START?START:T,sp=stepPlan(g);
+  const steps=ss.map(s=>{const d=stepDue(s),dn2=s.done&&validDay(s.done)?parse(s.done):null;let tag='',cl='';
+    if(dn2){const late=d?Math.round((dn2-d)/864e5):0;tag=`done ${shortDate(dn2)}${late>0?` · ${plural(late,'day','days')} late`:d?' · on time':''}`;cl=late>0?'late':'ok'}
+    else if(d){const left=Math.round((d-today)/864e5);tag=left<0?`was due ${shortDate(d)}`:left===0?'due today':`by ${shortDate(d)}${left<=7?` · ${plural(left,'day','days')}`:''}`;cl=left<0?'over':left<=7?'soon':''}
+    return `<button class="step${s.done?' on':''}" data-ostep="${esc(s.id)}" aria-pressed="${!!s.done}"><i>${CHECK}</i><span>${esc(s.t)}</span>${tag?`<small class="sdue ${cl}">${tag}</small>`:''}</button>`}).join('');
+  const sched=sp.dated&&!g.doneOn&&sp.dueNow?tile('On schedule',`${sp.doneOfDue} of ${sp.dueNow}<small style="display:block;font-size:12px;font-weight:600;opacity:.75">steps due by today</small>`):'';
   return `<button class="back" data-back>‹ Back</button>
   <div class="dh" style="--c:${c}"><h2>${esc(g.name)}</h2><p>${esc(targetTxt(g))}</p></div>${rewardLine(g)}${reminderLine(g)}
-  <div class="tiles" style="--c:${c}">${tile('Status',`<span class="${st.cls}" style="font-size:19px">${esc(st.txt)}</span>`,'')}${tile('Target date',validDay(g.due)?esc(shortDate(parse(g.due))):'None')}${ss.length?tile('Steps done',`${dn} of ${ss.length}`):''}</div>
-  ${ss.length?`<h3 class="sec">Steps</h3><div class="steps">${steps}</div>`:''}
+  <div class="tiles" style="--c:${c}">${tile('Status',`<span class="${st.cls}" style="font-size:19px">${esc(st.txt)}</span>`,'')}${tile('Target date',validDay(g.due)?esc(shortDate(parse(g.due))):'None')}${ss.length?tile('Steps done',`${dn} of ${ss.length}`):''}${sched}</div>
+  ${ss.length?`<h3 class="sec">Steps</h3><div class="steps">${steps}</div>${sp.dated?'':'<p class="hint">Give steps their own dates in Edit to see if you are on schedule.</p>'}`:''}
   <p style="margin-top:22px">${g.doneOn?`<button class="btn alt" data-oundo>Mark as not done yet</button>`:`<button class="btn big" data-odone ${T<START?'disabled':''}>I did it!</button>`}</p>
   ${T<START&&!g.doneOn?'<p class="hint">You can mark it achieved from 1 January.</p>':''}
-  <p class="hint">${ss.length?'Tick steps off as you go. ':''}Add, change or remove steps with Edit.</p>
+  <p class="hint">${ss.length?'Tick steps off as you go. ':''}Add, change, date or remove steps with Edit.</p>
   <p style="margin-top:18px"><button class="btn alt" data-edit="${esc(g.id)}">Edit goal</button></p>`;
 }
 function detailQuit(g){
@@ -2633,7 +2683,7 @@ function openForm(g,p){
   let to=g?ymd(pEnd(g)):validDay(b.to)?b.to:b.days?ymd(clampY(addDays(parse(from),b.days-1))):ymd(END);
   ui.form={id:g?g.id:null,name:b.name||'',kind,per:b.per||'week',daily:b.daily>1?b.daily:1,target:b.target!=null?b.target:KIND_DEFAULT[kind],unit:b.unit||'',
     color:g?colorOf(g):COLORS[goals.length%COLORS.length],confirm:false,due:validDay(b.due)?b.due:'',
-    steps:(Array.isArray(b.steps)?b.steps:[]).map(s=>typeof s==='string'?s:s&&s.t).filter(Boolean).join('\n'),
+    sl:(Array.isArray(b.steps)?b.steps:[]).map(s=>typeof s==='string'?{id:'',t:s,due:''}:s&&typeof s.t==='string'?{id:g?s.id||'':'',t:s.t,due:validDay(s.due)?s.due:''}:null).filter(Boolean),
     from,to,fromBucket:p&&p.fromBucket||null,cat:g?(g.cat||''):(b.c||PCAT[b.name]||(catf!=='all'&&catf!=='none'?catf:'')),
     vals:+b.vals===2?2:1,l1:(Array.isArray(b.labels)&&b.labels[0])||'High',l2:(Array.isArray(b.labels)&&b.labels[1])||'Low',
     photos:b.photos?'1':'0',clen:b.cycleLen||28,plen:b.periodLen||5,lut:b.lut||14,pms:b.pms!=null&&b.pms!==''?b.pms:5,fert:b.fert===false?'0':'1',g1:b.goal1!=null&&b.goal1!==''?b.goal1:'',g2:b.goal2!=null&&b.goal2!==''?b.goal2:'',logDays:b.logDays!=null?+b.logDays:7};
@@ -2646,11 +2696,12 @@ function readForm(){
   const map={'#f-photos':'photos','#f-clen':'clen','#f-plen':'plen','#f-lut':'lut','#f-pms':'pms','#f-fert':'fert','#f-cat':'cat','#f-name':'name','#f-target':'target','#f-per':'per','#f-unit':'unit','#f-due':'due','#f-steps':'steps','#f-from':'from','#f-to':'to','#f-daily':'daily','#f-vals':'vals','#f-l1':'l1','#f-l2':'l2','#f-g1':'g1','#f-g2':'g2','#f-logdays':'logDays'};
   for(const [id,k] of Object.entries(map)){const x=v(id);if(x!=null)f[k]=x}
   f.vals=+f.vals===2?2:1;f.logDays=+f.logDays||0;
+  if(Array.isArray(f.sl))f.sl.forEach((st,i)=>{const t=v('#fs-t'+i),d=v('#fs-d'+i);if(t!=null)st.t=t;if(d!=null)st.due=d});
 }
 function formPeriod(f){const a=validDay(f.from)?clampY(parse(f.from)):START,b=validDay(f.to)?clampY(parse(f.to)):END;return{a,b,days:b<a?0:Math.round((b-a)/864e5)+1}}
 function updPrev(){
   const f=ui.form,el=$('#f-prev');if(!f||!el)return;
-  if(f.kind==='once'){const n=f.steps.split('\n').filter(x=>x.trim()).length;el.textContent=n?`${n} ${n===1?'step':'steps'} to tick off on the way, then mark it achieved.`:'Tick it off when you have done it. Add steps if you want to track the build-up.';return}
+  if(f.kind==='once'){const ss=f.sl.filter(x=>x.t.trim()),n=ss.length,nd=ss.filter(x=>validDay(x.due)).length;el.textContent=n?`${n} ${n===1?'step':'steps'} to tick off on the way${nd?`, ${nd===n?'each':nd} with a date so you can see if you're on schedule`:''}, then mark it achieved.`:'Tick it off when you have done it. Add steps if you want to track the build-up.';return}
   const P=formPeriod(f);
   if(!P.days){el.textContent='The end date needs to be on or after the start date.';return}
   const span=P.days===DAYS?'across 2027':`over ${P.days} days (${shortDate(P.a)}–${shortDate(P.b)})`;
@@ -2674,7 +2725,9 @@ function renderForm(){
   let fields='';
   if(f.kind==='habit')fields=`<div class="row2"><label>Target days<input type="number" id="f-target" inputmode="numeric" min="1" step="1" value="${esc(f.target)}"></label><label>Per<select id="f-per">${['week','month','year'].map(p=>`<option value="${p}" ${f.per===p?'selected':''}>${p==='year'?(whole?'year (2027)':'in total'):p}</option>`).join('')}</select></label></div><label>Times per day<input type="number" id="f-daily" inputmode="numeric" min="1" max="50" step="1" value="${esc(f.daily)}"><span class="mute" style="font-weight:400;font-size:13px">Leave at 1 for a simple tick. Use more for things like 8 glasses of water.</span></label>${dates('Runs from','Until')}`;
   else if(f.kind==='amount')fields=`<div class="row2"><label>${whole?'Target for 2027':'Target in total'}<input type="number" id="f-target" inputmode="decimal" min="0" step="any" value="${esc(f.target)}"></label><label>Unit<input type="text" id="f-unit" maxlength="12" value="${esc(f.unit)}" placeholder="km, books, $" autocomplete="off"></label></div>${dates('Runs from','Until')}`;
-  else if(f.kind==='once')fields=`<label>Target date (optional)<input type="date" id="f-due" min="2027-01-01" max="2027-12-31" value="${esc(f.due)}"></label><label>Steps (optional, one per line)<textarea id="f-steps" rows="4" placeholder="Sign up for a race&#10;Run 10 km&#10;Race day">${esc(f.steps)}</textarea></label>`;
+  else if(f.kind==='once')fields=`<label>Target date (optional)<input type="date" id="f-due" min="2027-01-01" max="2027-12-31" value="${esc(f.due)}"></label><div class="lbl">Steps (optional), each with its own date if you like</div>
+    <div class="fsteps">${f.sl.map((st,i)=>`<div class="fstep"><span class="fsn">${i+1}</span><input type="text" id="fs-t${i}" maxlength="80" value="${esc(st.t)}" placeholder="Step ${i+1}" aria-label="Step ${i+1}"><input type="date" id="fs-d${i}" min="2027-01-01" max="${esc(validDay(f.due)?f.due:'2027-12-31')}" value="${esc(st.due)}" aria-label="Date for step ${i+1}"><button class="x" data-fsdel="${i}" aria-label="Remove step ${i+1}">×</button></div>`).join('')}</div>
+    <div class="chips" style="margin:6px 0 4px">${f.sl.length<40?'<button class="chip" data-fsadd>+ Add a step</button>':''}${f.sl.length>1&&validDay(f.due)&&f.sl.some(x=>!validDay(x.due))?'<button class="chip" data-fsspread>Spread dates evenly to the target date</button>':''}</div>`;
   else if(f.kind==='quit')fields=`<label>Aim: days in a row<input type="number" id="f-target" inputmode="numeric" min="1" max="365" step="1" value="${esc(f.target)}"></label>${dates('Starting from','Until')}`;
   else if(f.kind==='cycle')fields=`<div class="row2 rb"><label>Usual cycle length (days)<input type="number" id="f-clen" inputmode="numeric" min="15" max="60" step="1" value="${esc(f.clen)}"></label><label>Usual period length (days)<input type="number" id="f-plen" inputmode="numeric" min="1" max="14" step="1" value="${esc(f.plen)}"></label></div>
     <div class="row2 rb"><label>PMS days before a period<input type="number" id="f-pms" inputmode="numeric" min="0" max="10" step="1" value="${esc(f.pms)}"></label><label>Days from ovulation to period<input type="number" id="f-lut" inputmode="numeric" min="9" max="18" step="1" value="${esc(f.lut)}"></label></div>
@@ -2723,7 +2776,10 @@ function saveForm(){
   }else if(f.kind==='once'){
     if(f.due&&(!validDay(f.due)||!inYear(parse(f.due)))){err.textContent='Pick a target date in 2027, or leave it empty.';return}
     const prev=old?stepsOf(old):[];
-    const steps=f.steps.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,40).map(tx=>{const m=prev.find(p=>p.t===tx);return m?m:{id:uid('s'),t:tx,done:''}});
+    const rows=f.sl.map(x=>({id:x.id,t:x.t.trim(),due:x.due})).filter(x=>x.t).slice(0,40);
+    for(const x of rows){if(x.due&&(!validDay(x.due)||!inYear(parse(x.due)))){err.textContent=`Pick a 2027 date for "${x.t}", or leave it empty.`;return}
+      if(x.due&&f.due&&x.due>f.due){err.textContent=`"${x.t}" is dated after the target date. Move it to ${shortDate(parse(f.due))} or earlier.`;return}}
+    const steps=rows.map(x=>{const m=prev.find(p=>(x.id&&p.id===x.id))||prev.find(p=>!x.id&&p.t===x.t);return Object.assign({},m||{id:uid('s'),done:''},{t:x.t,due:x.due||''})});
     Object.assign(data,{target:1,per:null,unit:'',due:f.due||'',steps});
   }else if(f.kind==='quit'){
     if(!(t>=1&&t<=365)){err.textContent='Set an aim between 1 and 365 days.';return}
@@ -2926,7 +2982,11 @@ $('#modal').addEventListener('click',e=>{
     else if('cfcancel' in d){ui.cf=null;renderCForm()}
     return}
   if(ui.remf){const f=ui.remf,t=$('#rm-time');if(t)f.time=t.value;
-    if(d.rempre){f.days=({all:[0,1,2,3,4,5,6],wd:[0,1,2,3,4],we:[5,6]})[d.rempre].slice();renderRemForm()}
+    if(d.remmode){f.mode=d.remmode;renderRemForm()}
+    else if(d.remq){f.dates=f.dates.includes(d.remq)?f.dates.filter(x=>x!==d.remq):f.dates.concat(d.remq).sort();renderRemForm()}
+    else if('remdadd' in d){const i=$('#rm-date'),v=i&&i.value;const tk=ymd(T<START?START:T);if(!validDay(v)||v<tk){$('#rm-err').textContent='Pick a date from today on.';return}if(!f.dates.includes(v)&&f.dates.length<20)f.dates=f.dates.concat(v).sort();renderRemForm()}
+    else if(d.remdx){f.dates=f.dates.filter(x=>x!==d.remdx);renderRemForm()}
+    else if(d.rempre){f.days=({all:[0,1,2,3,4,5,6],wd:[0,1,2,3,4],we:[5,6]})[d.rempre].slice();renderRemForm()}
     else if(d.remday!=null){const i=+d.remday;f.days=f.days.includes(i)?f.days.filter(x=>x!==i):f.days.concat(i);renderRemForm()}
     else if('remsave' in d)saveRem();
     else if('remshare' in d)shareRem();
@@ -2950,15 +3010,18 @@ $('#modal').addEventListener('click',e=>{
   if(!ui.form)return;
   if(d.kind){readForm();const f=ui.form;if(String(f.target)===String(KIND_DEFAULT[f.kind]))f.target=KIND_DEFAULT[d.kind];f.kind=d.kind;renderForm()}
   else if(d.color){readForm();ui.form.color=d.color;renderForm()}
+  else if('fsadd' in d){readForm();ui.form.sl.push({id:'',t:'',due:''});renderForm();const i=$('#fs-t'+(ui.form.sl.length-1));if(i)i.focus()}
+  else if(d.fsdel!=null){readForm();ui.form.sl.splice(+d.fsdel,1);renderForm();updPrev()}
+  else if('fsspread' in d){readForm();const f=ui.form,a=T<START?START:T,b=parse(f.due),n=f.sl.length;if(b>a)f.sl.forEach((x,i)=>{if(!validDay(x.due))x.due=ymd(addDays(a,Math.round((b-a)/864e5*(i+1)/n)))});renderForm();updPrev()}
   else if('save' in d)saveForm();
   else if('cancel' in d)closeForm();
   else if('del' in d){readForm();ui.form.confirm=true;renderForm()}
   else if('delno' in d){ui.form.confirm=false;renderForm()}
   else if('delyes' in d){const id=ui.form.id;{const gd=find(id);if(gd)phList(gd).forEach(p=>pDel(p.id).catch(()=>{}))}closeForm();goals=goals.filter(g=>g.id!==id);removeAutoWin('once:'+id);J.bucket.forEach(x=>{if(x.goal===id)x.goal=''});saveJ();cache();ui.detail=null;render()}
 });
-$('#modal').addEventListener('change',e=>{if(ui.form&&(e.target.id==='f-vals'||e.target.id==='f-from'||e.target.id==='f-to')){readForm();renderForm()}});
+$('#modal').addEventListener('change',e=>{if(ui.form&&(e.target.id==='f-vals'||e.target.id==='f-from'||e.target.id==='f-to'||e.target.id==='f-due')){readForm();renderForm()}});
 $('#modal').addEventListener('input',e=>{if(ui.rform){if(e.target.id==='rf-text'){ui.rform.text=e.target.value;document.querySelectorAll('[data-rfidea]').forEach(c=>c.classList.toggle('on',c.dataset.rfidea===e.target.value));const r=$('#rf-err');if(r)r.textContent=''}return}if(!ui.form)return;readForm();updPrev();const r=$('#f-err');if(r)r.textContent=''});
-$('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hp-new'){e.preventDefault();const b=document.querySelector('[data-hpnew]');if(b)b.click();return}if(e.key==='Enter'&&(e.target.id==='hp-cnew'||e.target.id==='he-name'||e.target.id==='he-qty')){e.preventDefault();return}if(e.key==='Enter'&&e.target.id==='cf-new'){e.preventDefault();const b=document.querySelector('[data-cfadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='cf-mnew'){e.preventDefault();const b=document.querySelector('[data-cfmadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(ui.rform)saveRForm();else if(ui.form)saveForm()}});
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^fs-t\d+$/.test(e.target.id)){e.preventDefault();const b=document.querySelector('[data-fsadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='hp-new'){e.preventDefault();const b=document.querySelector('[data-hpnew]');if(b)b.click();return}if(e.key==='Enter'&&(e.target.id==='hp-cnew'||e.target.id==='he-name'||e.target.id==='he-qty')){e.preventDefault();return}if(e.key==='Enter'&&e.target.id==='cf-new'){e.preventDefault();const b=document.querySelector('[data-cfadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='cf-mnew'){e.preventDefault();const b=document.querySelector('[data-cfmadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(ui.rform)saveRForm();else if(ui.form)saveForm()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.sy){ui.sy=null;renderSync()}else if(ui.pv){ui.pv=null;renderPV()}else if(ui.hp||ui.he){ui.hp=null;ui.he=null;$('#modal').innerHTML=''}else if(ui.cf){ui.cf=null;renderCForm()}else if(ui.remf){ui.remf=null;renderRemForm()}else if(ui.rform){ui.rform=null;renderRForm()}else if(ui.form)closeForm();else if(pendingRestore){pendingRestore=null;$('#modal').innerHTML=''}}});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
 

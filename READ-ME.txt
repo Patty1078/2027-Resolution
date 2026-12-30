@@ -1,5 +1,5 @@
-#AluPatty LIFE APP - version 25 (menu order)
-Includes everything from versions 23-24 (Home tab sharing, safe restore).
+#AluPatty LIFE APP - version 27 (dates for each step)
+Includes everything from versions 23-26.
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
@@ -8,7 +8,13 @@ UPLOAD
    leave out this READ-ME) > Commit changes.
 3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
 
-WHAT'S NEW IN 25
-- Menu order is now Breakfast, Fruits, Lunch, Snacks, Dinner everywhere
-  (Today, the weekly menu, the option lists and the meal picker).
-  Dishes already planned stay where they are.
+WHAT'S NEW IN 27
+- One-time goals: every step can have its own date (Edit goal > Steps).
+  "+ Add a step" adds a row; x removes it. With a target date set,
+  "Spread dates evenly to the target date" fills in the empty ones.
+- Status now follows the steps: "Behind - 1 step overdue", "Next step due
+  in 3 days" or "On track". The card shows the next step and its date.
+- On the goal page each step says "by 15 Jul", "was due 15 Jun",
+  "done 22 May - on time" or "2 days late", plus an "On schedule" tile
+  (steps done out of steps due so far).
+- Reminders on chosen dates can include step dates.
