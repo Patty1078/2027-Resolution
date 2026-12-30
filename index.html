@@ -469,6 +469,13 @@ textarea{font:inherit;color:inherit;width:100%;min-height:88px;border:1.5px soli
 .icpick>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .icpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:600;min-height:62px}
 .icpick button .ci{width:22px;height:22px;color:var(--k)}.icpick button.on{background:var(--k);color:#fff}.icpick button.on .ci{color:#fff}
+.sybar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:10px 14px;margin:0 0 12px;min-height:46px}
+.sybar b{font-size:14px;flex:1;min-width:0}.sybar em{font-style:normal;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
+.sybar .syd{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}.sybar.on .syd{background:var(--ok)}.sybar.warn .syd{background:#e39a00}
+.sybar.off em{color:var(--ink)}
+.sycode{font:700 19px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;background:var(--card);border-radius:12px;padding:12px 14px;word-break:break-all;user-select:all;-webkit-user-select:all}
+.sychoice{display:grid;gap:10px;margin-top:4px}.sychoice button{text-align:left;background:var(--card);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.sychoice b{font-size:17px}.sychoice span{font-size:13px;color:var(--mute)}
 .pgroup{margin-bottom:12px}
 .demo b{display:block;font-size:15px}.demo span{font-size:13px;display:block;max-width:44ch}
 </style>
@@ -1952,9 +1959,10 @@ function fixH(){
   if(!Array.isArray(HM.buy))HM.buy=[];HM.buy=HM.buy.filter(b=>b&&typeof b.name==='string');
   if(!Array.isArray(HM.log))HM.log=[];HM.log=HM.log.filter(l=>l&&typeof l.name==='string'&&validDay(l.date));
   if(!Array.isArray(HM.waste))HM.waste=[];HM.waste=HM.waste.filter(w=>w&&typeof w.name==='string'&&validDay(w.date));
+  for(const f of ['buy','log','waste'])HM[f].forEach(r=>{if(typeof r.id!=='string'||!r.id)r.id=uid(f[0])});
 }
 fixH();
-const saveH=()=>{try{localStorage.setItem(LSH,JSON.stringify(HM))}catch(e){note('Could not save on this device. Is storage full?')}};
+const saveH=(quiet)=>{try{localStorage.setItem(LSH,JSON.stringify(HM))}catch(e){note('Could not save on this device. Is storage full?')}if(!quiet)syncSoon()};
 const HT=ymd(T);
 const monOf=d=>addDays(d,-((d.getDay()+6)%7));
 const pCol=p=>PCOL[Math.max(0,HM.people.indexOf(p))%PCOL.length];
@@ -1971,6 +1979,199 @@ function choresOn(k){
 function setDone(k,id,on){const dn=Object.assign({},HM.cdone[k]||{});if(on)dn[id]=1;else delete dn[id];HM.cdone[k]=dn;saveH()}
 const menuOn=(k,sl)=>{const m=HM.menu[k];return m&&Array.isArray(m[sl])?m[sl]:[]};
 
+
+/* =====================================================================
+   HOUSEHOLD SYNC: shares the Home tab between phones through Firebase
+   (Firestore REST + anonymous sign-in). Goals, journal, photos and
+   health data never leave the phone.
+   Each piece of Home data is one document households/<code>/e/<key>,
+   holding the value as JSON. Phones send what changed and fetch what
+   changed since their last check (every few seconds while open).
+   ===================================================================== */
+const FB_CFG=window.__FBCFG||{apiKey:'AIzaSyDU1CZPt_r4aFAmbIFb3cYAazdfAmL3HmM',projectId:'alupatty-life-app'}; /* Firebase project: alupatty-life-app */
+const FB_ID=window.__FB_ID||'https://identitytoolkit.googleapis.com',FB_ST=window.__FB_ST||'https://securetoken.googleapis.com',FB_FS=window.__FB_FS||'https://firestore.googleapis.com';
+const SYK=LS+':sync';
+let SY={};try{SY=JSON.parse(localStorage.getItem(SYK)||'{}')||{}}catch(e){SY={}}
+if(!SY.dev)SY.dev=uid('dev');if(!SY.base||typeof SY.base!=='object')SY.base={};
+const saveSY=()=>{try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(e){}};
+const syOn=()=>!!(FB_CFG&&SY.hid&&!DEMO);
+const SY_CFG=['people','opts','chores','bcats','units','routine'],SY_MAP=['menu','extra','cdone','skip'],SY_ARR=['buy','log','waste'];
+function hEntries(){const e={};
+  for(const f of SY_CFG)e[f]=JSON.stringify(HM[f]);
+  for(const f of SY_MAP)for(const k of Object.keys(HM[f]||{}))e[f+'~'+k]=JSON.stringify(HM[f][k]);
+  for(const f of SY_ARR)for(const r of HM[f]||[])e[f+'~'+r.id]=JSON.stringify(r);
+  return e}
+function hApply(key,v){/* v: JSON string, or null to remove */
+  const i=key.indexOf('~'),f=i<0?key:key.slice(0,i),k=i<0?'':key.slice(i+1);let val=null;
+  if(v!=null){try{val=JSON.parse(v)}catch(e){return}}
+  if(SY_CFG.includes(f)){if(val!=null)HM[f]=val;return}
+  if(SY_MAP.includes(f)){if(!HM[f]||typeof HM[f]!=='object')HM[f]={};if(val==null)delete HM[f][k];else HM[f][k]=val;return}
+  if(SY_ARR.includes(f)){if(!Array.isArray(HM[f]))HM[f]=[];const j=HM[f].findIndex(r=>r&&r.id===k);if(val==null){if(j>=0)HM[f].splice(j,1)}else if(j>=0)HM[f][j]=val;else HM[f].push(val)}
+}
+/* first connection: combine what is on this phone with what the household already has */
+function hMerge(key,local,remote){
+  const i=key.indexOf('~'),f=i<0?key:key.slice(0,i);let L,R;try{L=JSON.parse(local);R=JSON.parse(remote)}catch(e){return remote}
+  const uni=(a,b)=>Array.isArray(a)&&Array.isArray(b)?a.concat(b.filter(x=>!a.includes(x))):a;
+  const byId=(a,b)=>Array.isArray(a)&&Array.isArray(b)?a.concat(b.filter(x=>x&&!a.some(y=>y&&y.id===x.id))):a;
+  if(SY_CFG.includes(f)){
+    if(JSON.stringify(L)===JSON.stringify(H_DEF[f]))return remote;
+    if(f==='opts'){const o=Object.assign({},R);for(const sl of Object.keys(L||{}))o[sl]=uni(R[sl]||[],L[sl]||[]);return JSON.stringify(o)}
+    if(f==='routine'){const o=Object.assign({},R);for(let d=0;d<7;d++)o[d]=byId(R[d]||[],(L||{})[d]||[]);return JSON.stringify(o)}
+    return JSON.stringify(uni(R,L));
+  }
+  if(f==='menu'){const o=Object.assign({},R);for(const sl of Object.keys(L||{}))o[sl]=uni(R[sl]||[],L[sl]||[]);return JSON.stringify(o)}
+  if(f==='extra')return JSON.stringify(byId(R,L));
+  if(f==='cdone'||f==='skip')return JSON.stringify(Object.assign({},L,R));
+  return remote;
+}
+/* ---- REST helpers ---- */
+let syTok=null,syTokExp=0,syBusy=null,syTimer=null,syPoll=null;
+const fsDoc=()=>`projects/${FB_CFG.projectId}/databases/(default)/documents`;
+const fsBase=()=>`${FB_FS}/v1/${fsDoc()}`;
+async function syJson(r){let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const m=j&&j.error&&(j.error.message||j.error.status)||('HTTP '+r.status);const er=new Error(m);er.status=r.status;throw er}return j}
+async function syAuth(){
+  if(syTok&&Date.now()<syTokExp-60000)return syTok;
+  let j=null;
+  if(SY.rt){try{j=await syJson(await fetch(`${FB_ST}/v1/token?key=${encodeURIComponent(FB_CFG.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(SY.rt)}));
+    syTok=j.id_token;SY.rt=j.refresh_token||SY.rt;syTokExp=Date.now()+(+j.expires_in||3600)*1000;saveSY();return syTok}catch(e){if(e.status!==400)throw e;SY.rt=null}}
+  j=await syJson(await fetch(`${FB_ID}/v1/accounts:signUp?key=${encodeURIComponent(FB_CFG.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})}));
+  syTok=j.idToken;SY.rt=j.refreshToken;syTokExp=Date.now()+(+j.expiresIn||3600)*1000;saveSY();return syTok;
+}
+async function syFetch(path,body,method){const t=await syAuth();return syJson(await fetch(path,{method:method||'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:body?JSON.stringify(body):undefined}))}
+const docId=k=>encodeURIComponent(k).replace(/\./g,'%2E');
+async function syCommit(hid,list){/* list: [{key,val|null}] */
+  for(let i=0;i<list.length;i+=400){const part=list.slice(i,i+400);
+    await syFetch(`${fsBase()}:commit`,{writes:part.map(x=>({update:{name:`${fsDoc()}/households/${hid}/e/${docId(x.key)}`,fields:x.val==null?{d:{stringValue:''},del:{booleanValue:true},by:{stringValue:SY.dev}}:{d:{stringValue:x.val},by:{stringValue:SY.dev}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}))})}
+}
+async function syQuery(hid,since){const out=[];let from=since||'';
+  for(let page=0;page<40;page++){
+    const q={from:[{collectionId:'e'}],orderBy:[{field:{fieldPath:'t'},direction:'ASCENDING'}],limit:300};
+    if(from)q.where={fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:from}}};
+    const res=await syFetch(`${fsBase()}/households/${hid}:runQuery`,{structuredQuery:q});
+    const docs=(res||[]).filter(r=>r&&r.document).map(r=>r.document);
+    for(const d of docs){const f=d.fields||{},key=decodeURIComponent(d.name.split('/e/')[1]||'');out.push({key,val:f.del&&f.del.booleanValue?null:(f.d&&f.d.stringValue)||'',t:f.t&&f.t.timestampValue||'',by:f.by&&f.by.stringValue||''})}
+    if(docs.length<300)break;const lt=out[out.length-1].t;if(lt===from)break;from=lt;
+  }
+  return out;
+}
+async function syMember(hid){if(SY.seen&&Date.now()-SY.seen<6e5)return;
+  await syFetch(`${fsBase()}:commit`,{writes:[{update:{name:`${fsDoc()}/households/${hid}/members/${SY.dev}`,fields:{name:{stringValue:SY.me||''},dev:{stringValue:navigator.platform||''}}},updateTransforms:[{fieldPath:'seen',setToServerValue:'REQUEST_TIME'}]}]});
+  SY.seen=Date.now();saveSY();
+}
+async function syMembers(){if(!syOn())return[];const j=await syFetch(`${fsBase()}/households/${SY.hid}/members?pageSize=50`,null,'GET');
+  return ((j&&j.documents)||[]).map(d=>({id:d.name.split('/').pop(),name:d.fields&&d.fields.name&&d.fields.name.stringValue||'',seen:d.fields&&d.fields.seen&&d.fields.seen.timestampValue||''}))}
+/* ---- one round: fetch changes, then send ours ---- */
+function syncSoon(){if(!syOn())return;clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(),700)}
+function syncNow(){if(!syOn())return Promise.resolve();if(syBusy){SY.again=1;return syBusy}
+  syBusy=(async()=>{const hid=SY.hid;
+    try{
+      const rows=await syQuery(hid,SY.last);let changed=false;
+      const cur0=hEntries();
+      for(const r of rows){if(SY.lastKeys&&r.t===SY.last&&SY.lastKeys.includes(r.key+'@'+r.t))continue;
+        const was=SY.base[r.key];
+        if(r.val===was||(r.val==null&&was===undefined))continue;
+        if(was===undefined&&r.val!=null&&r.key in cur0&&cur0[r.key]!==r.val){const mg=hMerge(r.key,cur0[r.key],r.val);hApply(r.key,mg);SY.base[r.key]=r.val;changed=true;continue}
+        if(cur0[r.key]!==was&&was!==undefined){SY.base[r.key]=r.val==null?undefined:r.val;if(r.val==null)delete SY.base[r.key];continue}/* changed here too: ours wins */
+        hApply(r.key,r.val);if(r.val==null)delete SY.base[r.key];else SY.base[r.key]=r.val;if(r.by!==SY.dev)changed=true}
+      if(rows.length){const lt=rows[rows.length-1].t;SY.lastKeys=rows.filter(r=>r.t===lt).map(r=>r.key+'@'+r.t);SY.last=lt}
+      if(changed){fixH();saveH(true)}
+      const cur=hEntries(),writes=[];
+      for(const k of Object.keys(cur))if(cur[k]!==SY.base[k])writes.push({key:k,val:cur[k]});
+      for(const k of Object.keys(SY.base))if(!(k in cur))writes.push({key:k,val:null});
+      if(writes.length){await syCommit(hid,writes);for(const w of writes){if(w.val==null)delete SY.base[w.key];else SY.base[w.key]=w.val}}
+      SY.ok=Date.now();SY.err='';saveSY();
+      syMember(hid).catch(()=>{});
+      if(changed||writes.length){if(ui.tab==='home'&&!ui.sy)render(true);if(ui.sy)renderSync()}
+    }catch(e){SY.err=navigator.onLine===false?'offline':(e&&e.status===403?'denied':(e&&e.message)||'error');SY.errRaw=(e&&e.message)||'';saveSY();if(ui.sy)renderSync();else if(ui.tab==='home')render(true)}
+  })().finally(()=>{syBusy=null;if(SY.again){SY.again=0;syncSoon()}});
+  return syBusy;
+}
+function syStart(){clearInterval(syPoll);if(!syOn())return;syncNow();syPoll=setInterval(()=>{if(document.visibilityState==='visible')syncNow()},8000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&syOn())syncNow()});
+window.addEventListener('online',()=>{if(syOn())syncNow()});
+/* ---- create / join / leave ---- */
+const SYA='abcdefghjkmnpqrstuvwxyz23456789';
+function newCode(){const a=new Uint32Array(24);crypto.getRandomValues(a);let c='';for(let i=0;i<24;i++)c+=SYA[a[i]%SYA.length];return c.match(/.{4}/g).join('-')}
+function normCode(x){const c=String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length===24&&[...c].every(ch=>SYA.includes(ch))?c.match(/.{4}/g).join('-'):null}
+async function syConnect(code,isNew){
+  SY.hid=code;SY.base={};SY.last='';SY.lastKeys=null;SY.seen=0;SY.err='';saveSY();
+  try{
+    const rows=await syQuery(code,'');if(isNew&&rows.length)throw new Error('taken');
+    if(!isNew&&!rows.length){SY.hid=null;saveSY();throw new Error('nothing')}
+    const remote={};for(const r of rows)if(r.val!=null)remote[r.key]=r.val;else delete remote[r.key];
+    const cur=hEntries();
+    for(const k of Object.keys(remote)){const v=k in cur&&cur[k]!==remote[k]?hMerge(k,cur[k],remote[k]):remote[k];if(v!==cur[k])hApply(k,v);SY.base[k]=remote[k]}
+    if(rows.length){SY.last=rows[rows.length-1].t;SY.lastKeys=rows.filter(r=>r.t===SY.last).map(r=>r.key+'@'+r.t)}
+    fixH();saveH(true);saveSY();
+    await syncNow();if(SY.err&&SY.err!=='offline'){const m=SY.errRaw||SY.err;syLeave();throw new Error(m)}
+    syStart();return true;
+  }catch(e){if(SY.hid===code){SY.hid=null;SY.base={};SY.last='';saveSY()}throw e}
+}
+function syErrText(m){m=String(m||'');
+  if(/ADMIN_ONLY_OPERATION|OPERATION_NOT_ALLOWED/.test(m))return 'Anonymous sign-in is not switched on in Firebase yet (Authentication › Sign-in method › Anonymous).';
+  if(/API.key|API_KEY/i.test(m))return 'The Firebase settings in the app are not right. Tell Claude.';
+  if(/does not exist|NOT_FOUND|has not been used|is disabled/i.test(m))return 'The Firestore database has not been created yet (Firestore › Create database).';
+  if(/PERMISSION_DENIED|insufficient permissions|denied/i.test(m))return 'Firebase rules are blocking this. Check the rules were pasted and Published (Firestore › Rules).';
+  if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return 'Could not reach Firebase. Check the internet connection and try again.';
+  return 'Could not connect ('+m+'). Try again in a moment.';
+}
+function syLeave(){clearInterval(syPoll);SY.hid=null;SY.base={};SY.last='';SY.lastKeys=null;SY.err='';saveSY()}
+/* ---- status line on the Home tab + the sharing sheet ---- */
+function syAgo(ms){const s2=Math.round((Date.now()-ms)/1000);return s2<20?'just now':s2<90?'a minute ago':s2<3600?`${Math.round(s2/60)} min ago`:`${Math.round(s2/3600)} h ago`}
+function syBar(){
+  if(DEMO)return'';
+  if(!syOn())return `<button class="sybar off" data-syopen><span class="syd"></span><b>Home tab is only on this phone</b><em>Share ›</em></button>`;
+  const err=SY.err,txt=err==='offline'?'Offline · will sync when back online':err==='denied'?'Sync blocked · check the code':err?'Sync paused · will retry':SY.ok?`Shared · synced ${syAgo(SY.ok)}`:'Shared · connecting…';
+  return `<button class="sybar ${err?'warn':'on'}" data-syopen><span class="syd"></span><b>${esc(txt)}</b><em>›</em></button>`;
+}
+function renderSync(){
+  const m=$('#modal');if(!ui.sy){m.innerHTML='';return}const st=ui.sy,on=syOn();
+  let body='';
+  if(!FB_CFG)body=`<p class="lede">Sharing isn't switched on in this version of the app yet.</p>`;
+  else if(!on){
+    body=`<p class="lede">Share the Home tab (menu, chores, groceries, to-buy and wastage) with another phone. Changes show up on both within a few seconds. Goals, journal, photos and health data stay only on this phone.</p>
+    <div class="lbl">Who uses this phone?</div><div class="chips" style="margin:4px 0 14px">${HM.people.filter(p=>!p.includes('&')&&p!=='Househelp').map(p=>`<button class="chip${SY.me===p?' on':''}" data-syme="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    ${st.mode==='join'?`<label>Household code<input type="text" id="sy-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx-xxxx" value="${esc(st.code||'')}"></label>
+      <p class="hint" style="margin-top:-4px">Paste the code from the other phone. Anything already on this phone's Home tab is combined with the household's, nothing is lost.</p>
+      <div class="acts"><button class="btn alt" data-symode="">Back</button><button class="btn" data-syjoin ${st.busy?'disabled':''}>${st.busy?'Joining…':'Join'}</button></div>`
+    :`<div class="sychoice"><button data-sycreate ${st.busy?'disabled':''}><b>${st.busy?'Setting up…':'Start sharing'}</b><span>First phone: creates a household code to give to the other phone</span></button><button data-symode="join"><b>Join with a code</b><span>Second phone: enter the code from the first phone</span></button></div>`}`;
+  }else{
+    const ms=st.members;
+    body=`<p class="lede">${SY.err?`<b>${esc(SY.err==='offline'?'Offline. Changes are kept and sent when you are back online.':SY.err==='denied'?'The household refused this phone. Check the code or the Firebase rules.':'Could not reach the household just now ('+syErrText(SY.errRaw)+') It will keep trying.')}</b>`:`The Home tab is shared. Last synced ${SY.ok?syAgo(SY.ok):'—'}.`}</p>
+    <div class="lbl">Household code</div>
+    <div class="sycode">${esc(SY.hid)}</div>
+    <div class="chips" style="margin:8px 0 6px"><button class="chip" data-sycopy>Copy code</button><button class="chip" data-syshare>Share code</button><button class="chip" data-synow>Sync now</button></div>
+    <p class="hint">On the other phone: Home tab › tap the sharing line at the top › Join with a code › paste this. Keep the code private: anyone with it can see and change your Home tab.</p>
+    <div class="lbl" style="margin-top:12px">Phones in this household</div>
+    ${ms?ms.length?`<div class="list">${ms.map(x=>`<div class="witem"><div><b>${esc(x.name||'Phone')}${x.id===SY.dev?' (this phone)':''}</b><span>${x.seen?'Last seen '+esc(syAgo(Date.parse(x.seen))):''}</span></div></div>`).join('')}</div>`:'<p class="mute">Only this phone so far.</p>':'<p class="mute">Loading…</p>'}
+    <div class="acts" style="margin-top:16px"><button class="btn warn" data-syleave>${st.sure?'Tap again to stop sharing':'Stop sharing on this phone'}</button><button class="btn" data-syx>Done</button></div>
+    <p class="hint">Stopping keeps everything on this phone; it just stops syncing.</p>`;
+  }
+  m.innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sy-h"><h2 id="sy-h">Share the Home tab</h2>${st.err?`<p class="err">${esc(st.err)}</p>`:''}${body}${!on?'<div class="acts" style="margin-top:12px"><button class="btn alt" data-syx>Close</button></div>':''}</div></div>`;
+  if(on&&!st.members&&!st.loading){st.loading=1;syMembers().then(x=>{st.members=x;st.loading=0;if(ui.sy===st)renderSync()}).catch(()=>{st.members=[];st.loading=0;if(ui.sy===st)renderSync()})}
+}
+function syClick(e){
+  if(!ui.sy)return false;const st=ui.sy;
+  if(e.target.classList.contains('ov')){ui.sy=null;renderSync();return true}
+  const b=e.target.closest('button');if(!b||b.disabled)return true;const d=b.dataset;const ci=$('#sy-code');if(ci)st.code=ci.value;
+  if('syx' in d){ui.sy=null;renderSync();render(true)}
+  else if(d.syme!=null){SY.me=d.syme;saveSY();renderSync()}
+  else if(d.symode!=null){st.mode=d.symode;st.err='';renderSync()}
+  else if('sycreate' in d||'syjoin' in d){
+    if(!SY.me){st.err='First tap who uses this phone.';renderSync();return true}
+    const isNew='sycreate' in d,code=isNew?newCode():normCode(st.code);
+    if(!code){st.err='That code doesn\'t look right. It has 24 letters and numbers, like abcd-efgh-…';renderSync();return true}
+    st.busy=1;st.err='';renderSync();
+    syConnect(code,isNew).then(()=>{st.busy=0;st.members=null;renderSync();toast(isNew?'Sharing is on':'Joined the household')})
+      .catch(er=>{st.busy=0;st.err=er&&er.message==='nothing'?'No household found with that code. Check it and try again.':navigator.onLine===false?'You are offline. Connect to the internet and try again.':syErrText(er&&er.message);renderSync()});
+  }
+  else if('sycopy' in d){try{navigator.clipboard.writeText(SY.hid).then(()=>toast('Code copied'),()=>toast('Copy failed'))}catch(er){toast('Copy failed')}}
+  else if('syshare' in d){const t=`Join our Home tab in #AluPatty LIFE APP. Open Home, tap the sharing line, choose "Join with a code" and paste: ${SY.hid}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('Copied')}catch(er){}}}
+  else if('synow' in d){syncNow().then(()=>{st.members=null;renderSync()})}
+  else if('syleave' in d){if(!st.sure){st.sure=1;renderSync()}else{syLeave();ui.sy=null;renderSync();render();toast('Stopped sharing')}}
+  return true;
+}
+
 /* ---------- views ---------- */
 function homeSeg(){
   const tabs=[['today','Today'],['menu','Menu'],['chores','Chores'],['groc','Groceries'],['buy',`To buy${HM.buy.filter(b=>!b.done).length?' · '+HM.buy.filter(b=>!b.done).length:''}`],['waste','Wasted']];
@@ -1979,7 +2180,7 @@ function homeSeg(){
 function viewHome(){
   if(!ui.htab)ui.htab='today';
   const v=ui.htab==='waste'?hWaste():ui.htab==='menu'?hMenu():ui.htab==='chores'?hChores():ui.htab==='groc'?hGroc():ui.htab==='buy'?hBuy():hToday();
-  return homeSeg()+v;
+  return syBar()+homeSeg()+v;
 }
 function choreRow(k,c,showWho){
   return `<div class="crw${c.done?' on':''}"><button class="ck" data-hck="${k}|${esc(c.id)}" aria-pressed="${c.done}" aria-label="${esc(c.t)} done">${CHECK}</button><div class="ct"><b>${esc(c.t)}</b>${showWho?`<span class="who" style="--p:${pCol(c.who)}">${esc(c.who)}</span>`:''}${c.src==='r'?'<span class="rt">weekly</span>':''}</div><button class="x" data-hcdel="${k}|${esc(c.id)}|${c.src}" aria-label="Remove">${ui.sure==='hc'+c.id+k?'Remove?':'×'}</button></div>`;
@@ -2586,6 +2787,7 @@ function openReflect(m){ui.tab='journal';ui.detail=null;ui.jtab='reflect';ui.ref
 
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if('syopen' in d){ui.sy={mode:''};renderSync();return}
   if(d.phadd){const [gid,k]=d.phadd.split('|');addPhoto(gid,k);return}
   if(d.phv){const [gid,id]=d.phv.split('|');ui.pv={gid,id};renderPV();return}
   if(d.phcmp){ui.pv={gid:d.phcmp,id:null,cmp:true};renderPV();return}
@@ -2702,6 +2904,7 @@ $('#app').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.
 
 $('#modal').addEventListener('click',e=>{
   if(pvClick(e))return;
+  if(syClick(e))return;
   if(e.target.classList.contains('ov')){closeForm();pendingRestore=null;ui.rform=null;renderRForm();ui.remf=null;renderRemForm();ui.cf=null;renderCForm();ui.hp=null;ui.he=null;$('#modal').innerHTML='';return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(homeModal(d))return;
@@ -2753,7 +2956,7 @@ $('#modal').addEventListener('click',e=>{
 $('#modal').addEventListener('change',e=>{if(ui.form&&(e.target.id==='f-vals'||e.target.id==='f-from'||e.target.id==='f-to')){readForm();renderForm()}});
 $('#modal').addEventListener('input',e=>{if(ui.rform){if(e.target.id==='rf-text'){ui.rform.text=e.target.value;document.querySelectorAll('[data-rfidea]').forEach(c=>c.classList.toggle('on',c.dataset.rfidea===e.target.value));const r=$('#rf-err');if(r)r.textContent=''}return}if(!ui.form)return;readForm();updPrev();const r=$('#f-err');if(r)r.textContent=''});
 $('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hp-new'){e.preventDefault();const b=document.querySelector('[data-hpnew]');if(b)b.click();return}if(e.key==='Enter'&&(e.target.id==='hp-cnew'||e.target.id==='he-name'||e.target.id==='he-qty')){e.preventDefault();return}if(e.key==='Enter'&&e.target.id==='cf-new'){e.preventDefault();const b=document.querySelector('[data-cfadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='cf-mnew'){e.preventDefault();const b=document.querySelector('[data-cfmadd]');if(b)b.click();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(ui.rform)saveRForm();else if(ui.form)saveForm()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.pv){ui.pv=null;renderPV()}else if(ui.hp||ui.he){ui.hp=null;ui.he=null;$('#modal').innerHTML=''}else if(ui.cf){ui.cf=null;renderCForm()}else if(ui.remf){ui.remf=null;renderRemForm()}else if(ui.rform){ui.rform=null;renderRForm()}else if(ui.form)closeForm();else if(pendingRestore){pendingRestore=null;$('#modal').innerHTML=''}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.sy){ui.sy=null;renderSync()}else if(ui.pv){ui.pv=null;renderPV()}else if(ui.hp||ui.he){ui.hp=null;ui.he=null;$('#modal').innerHTML=''}else if(ui.cf){ui.cf=null;renderCForm()}else if(ui.remf){ui.remf=null;renderRemForm()}else if(ui.rform){ui.rform=null;renderRForm()}else if(ui.form)closeForm();else if(pendingRestore){pendingRestore=null;$('#modal').innerHTML=''}}});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
 
 /* ---------- backup ---------- */
@@ -2810,6 +3013,8 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
 checkNew();
+syStart();
+window.__t={h:()=>HM,s:()=>SY,saveH,setDone,sync:()=>syncNow(),members:()=>syMembers()};
 }
 
 </script>

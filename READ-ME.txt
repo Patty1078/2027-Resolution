@@ -1,19 +1,26 @@
-#AluPatty LIFE APP - version 22 (collapsible sections)
+#AluPatty LIFE APP - version 23 (share the Home tab)
+
+BEFORE YOU START
+Finish steps 3-5 of the Firebase setup (anonymous sign-in, create the
+Firestore database, paste and Publish the rules). If one is missing, the
+app tells you which one when you tap Start sharing.
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
 2. github.com/Patty1078/2027-Resolution/upload/main > drag in ALL the files
    (index.html, sw.js, manifest.webmanifest and the 4 icon .png files;
    leave out this READ-ME) > Commit changes.
-3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
-No backup needed for this update.
+3. Wait 10 minutes, then swipe the app away in the app switcher and open it
+   again. No backup needed for this update.
 
-WHAT'S NEW IN 22
-- Setup sections fold away: tap a heading to open or close it.
-  Goals tab: Ideas, Categories, Daily check-in reminder, See it in action, Backup
-  Rewards tab: Badges, Rewards claimed, Reward ideas
-  Home tab: Your options (menu), Weekly routine, Chore options and people,
-            Categories (to-buy)
-  Journal > Bucket list: Ideas, Done
-- Most start closed; Backup and Badges start open. The app remembers
-  what you open or close.
+TURN ON SHARING
+Your phone:  Home tab > tap "Home tab is only on this phone" > tap Patty >
+             Start sharing > Share code (send it to Adu on WhatsApp).
+Adu's phone: install the app from the same link (Safari > ... > Share >
+             Add to Home Screen) > Home tab > tap the same line > Adu >
+             Join with a code > paste > Join.
+Both phones then show "Shared - synced just now". Changes appear on the
+other phone within about 10 seconds while the app is open.
+
+Only the Home tab is shared. Goals, journal, rewards, photos and
+menstrual health stay on each phone.
