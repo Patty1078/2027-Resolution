@@ -1,5 +1,5 @@
-#AluPatty LIFE APP - version 24 (safe restore with a shared Home tab)
-Includes everything from version 23 (Home tab sharing).
+#AluPatty LIFE APP - version 25 (menu order)
+Includes everything from versions 23-24 (Home tab sharing, safe restore).
 
 UPLOAD
 1. Unzip, rename  sw.js.txt  back to  sw.js
@@ -8,16 +8,7 @@ UPLOAD
    leave out this READ-ME) > Commit changes.
 3. Wait 10 minutes, then swipe the app away in the app switcher and open it again.
 
-TURN ON SHARING (if not done yet)
-Your phone:  Home tab > tap "Home tab is only on this phone" > Patty >
-             Start sharing > Share code (send it to Adu).
-Adu's phone: add the app to the home screen from the same link > Home tab >
-             tap the same line > Adu > Join with a code > paste > Join.
-
-WHAT'S NEW IN 24
-Restoring a backup while the Home tab is shared now asks what to do with it:
-- Add back what's missing (default): keeps both phones' latest changes and
-  only brings back items from the backup that are no longer there.
-- Leave the Home tab as it is.
-- Replace it with the backup (both phones go back to the backup).
-Goals, journal and rewards are restored as before (this phone only).
+WHAT'S NEW IN 25
+- Menu order is now Breakfast, Fruits, Lunch, Snacks, Dinner everywhere
+  (Today, the weekly menu, the option lists and the meal picker).
+  Dishes already planned stay where they are.
